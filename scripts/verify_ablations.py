@@ -148,7 +148,16 @@ def main() -> None:
             columns = [name, "15", summary["backbone"], size, f"{summary['trainable_params']:,}",
                        *(f"{mean:.6f}" for mean in means)]
             report.append("| " + " | ".join(columns) + " |")
-        report.append("")
+        report.extend([
+            "",
+            "监督对照的训练配置与数据适配如下。",
+            "",
+            "- SuperSimpleNet 使用 JIMS 分支的 Sensum 有监督超参，输入为 256×256，训练 300 轮。",
+            "- BGAD 按作者的监督训练配置执行 25 个阶段，每阶段 8 个子轮次。分数归一化常数从 `bank_fit` 拟合。",
+            "- PRNet 使用 `xcyao00/PRNet` 社区复现，训练 700 轮。训练数据限于协议指定的 MVTec AD 样本，关闭依赖 DTD 的合成分支。",
+            "- SegDecNet 使用作者的 KSDD2 全监督配置，输入为 640×232，训练 50 轮。",
+            "",
+        ])
         filename = "experiment_verified.md"
     destination = output_dir / filename
     atomic_write_text(destination, "\n".join(report))
