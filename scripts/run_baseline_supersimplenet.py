@@ -74,6 +74,8 @@ def main() -> None:
         "score_transform": "sigmoid with no evaluation-set min-max normalization",
         "upstream_config": settings,
     })
+    if run.completed(not args.no_resume):
+        return
     normalize = T.Compose([T.ToTensor(), T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
 
     class BalancedTrainingImages(Dataset):
@@ -86,6 +88,7 @@ def main() -> None:
             self.positive_count = self.num_defects * 4
             self.frequency = np.zeros(self.num_normal, dtype=np.float64)
             self.normal_order = self.sample_normal_images()
+            self.prepared = {}
 
         def sample_normal_images(self):
             replace = self.positive_count > self.num_normal
@@ -104,19 +107,27 @@ def main() -> None:
 
         def __getitem__(self, index: int):
             if index < self.positive_count:
-                offset = index % self.num_defects
+                sample_index = self.num_normal + index % self.num_defects
                 axes = ((), (0,), (1,), (0, 1))[index // self.num_defects]
-                sample = self.raw.samples[self.num_normal + offset]
+            else:
+                sample_index = int(self.normal_order[index - self.positive_count])
+                self.frequency[sample_index] += 1
+                axes = ()
+
+            key = (sample_index, axes)
+            if key not in self.prepared:
+                self.prepared[key] = self.prepare_item(sample_index, axes)
+            return self.prepared[key]
+
+        def prepare_item(self, sample_index: int, axes: tuple[int, ...]):
+            sample = self.raw.samples[sample_index]
+            label = int(sample_index >= self.num_normal)
+            if label:
+                offset = sample_index - self.num_normal
                 mask = cv2.dilate(self.raw.masks[offset], np.ones((settings["dilate"],) * 2, dtype=np.uint8))
                 mask = np.flip(mask, axis=axes)
-                label = 1
             else:
-                normal_index = self.normal_order[index - self.positive_count]
-                self.frequency[normal_index] += 1
-                sample = self.raw.samples[normal_index]
-                axes = ()
                 mask = np.zeros((518, 518), dtype=np.uint8)
-                label = 0
 
             weights = np.ones(mask.shape, dtype=np.float32)
             count, components = cv2.connectedComponents(mask)
