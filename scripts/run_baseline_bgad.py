@@ -72,6 +72,8 @@ def main() -> None:
         "optimizer": "Adam",
         "upstream_config": settings,
     })
+    if run.completed(not args.no_resume):
+        return
 
     # The original CopyPaste augmenter reads matched image, mask and foreground files.
     # Stage only training images and masks derived from the shared protocol.

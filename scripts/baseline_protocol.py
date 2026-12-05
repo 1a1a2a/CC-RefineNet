@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import io
+import json
 import math
 import sys
 import time
@@ -144,6 +146,8 @@ class BaselineRun:
         self.directory = Path(cfg["paths"]["output_dir"]) / name / split.category / "fold0_seed42"
         self.weights = self.directory / "weights"
         self.log = RunLogger(self.directory / "train.log")
+        self._lock = (self.directory / ".run.lock").open("a")
+        fcntl.flock(self._lock, fcntl.LOCK_EX)
         locked = {
             "experiment_name": name,
             "category": split.category,
@@ -161,6 +165,23 @@ class BaselineRun:
             if previous["config_sha256"] != self.config_sha256:
                 raise ValueError(f"Incompatible configuration already exists at {config_path}")
         atomic_yaml(config_path, {**locked, "config_sha256": self.config_sha256})
+
+    def completed(self, resume: bool) -> bool:
+        path = self.directory / "result.json"
+        if not resume or not path.is_file():
+            return False
+        result = json.loads(path.read_text())
+        if (
+            result["config_sha256"] != self.config_sha256
+            or result["noisy_mask_sha256"] != self.fold.noisy_mask_sha256
+            or result["epochs_completed"] != self.settings["epochs"]
+        ):
+            raise ValueError(f"Incompatible completed result at {path}")
+        for weight in ("last.pt", "best_train_loss.pt", "checkpoint.pt"):
+            if not (self.weights / weight).is_file():
+                raise FileNotFoundError(self.weights / weight)
+        self.log(f"ALREADY_COMPLETE {self.name} {self.split.category}")
+        return True
 
     def train_epochs(
         self,
