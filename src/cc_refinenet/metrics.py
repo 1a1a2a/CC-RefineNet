@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy import ndimage
+from scipy.integrate import trapezoid
 from sklearn.metrics import roc_auc_score
 
 STRUCTURE_8 = np.ones((3, 3), dtype=np.uint8)
@@ -112,7 +113,7 @@ def aupro(
         keep = xs < fpr_limit
         xs = np.append(xs[keep], fpr_limit)
         ys = np.append(ys[keep], y_end)
-    return float(np.trapezoid(ys, xs) / float(fpr_limit))
+    return float(trapezoid(ys, xs) / float(fpr_limit))
 
 
 def evaluate_predictions(
