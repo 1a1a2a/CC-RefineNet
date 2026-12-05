@@ -89,6 +89,7 @@ def main() -> None:
             ):
                 raise ValueError(f"Completed run for {category} uses a different configuration")
             print(f"{experiment_name} {category} already complete and verified", flush=True)
+        pending.sort(key=lambda category: not (directory / category / "fold0_seed42" / "weights" / "checkpoint.pt").is_file())
     categories = _assign_buckets(pending, len(args.gpus))
     entry = PROJECT_ROOT / "scripts" / f"run_baseline_{args.method}.py"
 
