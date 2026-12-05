@@ -1,0 +1,5 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_geometry
+
+model:
+  use_geometry: false

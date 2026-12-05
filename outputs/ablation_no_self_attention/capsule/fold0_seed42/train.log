@@ -1,0 +1,7 @@
+[2026-12-06T00:32:41+08:00] START exp=ablation_no_self_attention mode=cc_refinenet cat=capsule fold=0 seed=42 contour=slic_zero mean_K=528.6
+[2026-12-06T00:32:44+08:00] EPOCH capsule 01/20 L=0.1942 p+=0.888 p-=0.119 sec=2.15
+[2026-12-06T00:32:50+08:00] EPOCH capsule 05/20 L=0.0986 p+=0.951 p-=0.023 sec=1.54
+[2026-12-06T00:33:01+08:00] EPOCH capsule 10/20 L=0.0647 p+=0.975 p-=0.017 sec=1.39
+[2026-12-06T00:33:08+08:00] EPOCH capsule 15/20 L=0.0555 p+=0.979 p-=0.016 sec=1.51
+[2026-12-06T00:33:16+08:00] EPOCH capsule 20/20 L=0.0531 p+=0.982 p-=0.016 sec=1.50
+[2026-12-06T00:33:35+08:00] DONE exp=ablation_no_self_attention cat=capsule params=412467 Rec@1%FPR=0.6450 CalibRec=0.8972 CalibFPR=0.0388 P-AUROC=0.9617 AUPRO=0.8716

@@ -1,0 +1,6 @@
+base_config: ../default.yaml
+experiment_name: ablation_fixed_grid_22x22
+
+contour:
+  method: grid
+  grid_divisions: 22

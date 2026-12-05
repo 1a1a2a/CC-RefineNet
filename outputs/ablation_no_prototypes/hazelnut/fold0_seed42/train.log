@@ -1,0 +1,7 @@
+[2026-12-06T00:35:19+08:00] START exp=ablation_no_prototypes mode=cc_refinenet cat=hazelnut fold=0 seed=42 contour=slic_zero mean_K=528.6
+[2026-12-06T00:35:22+08:00] EPOCH hazelnut 01/20 L=0.2387 p+=0.834 p-=0.114 sec=1.71
+[2026-12-06T00:35:29+08:00] EPOCH hazelnut 05/20 L=0.0884 p+=0.956 p-=0.023 sec=1.81
+[2026-12-06T00:35:38+08:00] EPOCH hazelnut 10/20 L=0.0727 p+=0.966 p-=0.019 sec=1.78
+[2026-12-06T00:35:44+08:00] EPOCH hazelnut 15/20 L=0.0638 p+=0.971 p-=0.017 sec=1.15
+[2026-12-06T00:35:51+08:00] EPOCH hazelnut 20/20 L=0.0619 p+=0.972 p-=0.017 sec=1.17
+[2026-12-06T00:36:10+08:00] DONE exp=ablation_no_prototypes cat=hazelnut params=484851 Rec@1%FPR=0.6273 CalibRec=0.9860 CalibFPR=0.0649 P-AUROC=0.9904 AUPRO=0.9658

@@ -1,0 +1,5 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_prototypes
+
+model:
+  use_learnable_prototypes: false

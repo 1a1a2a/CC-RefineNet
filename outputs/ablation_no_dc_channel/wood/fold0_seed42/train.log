@@ -1,0 +1,7 @@
+[2026-12-06T00:28:37+08:00] START exp=ablation_no_dc_channel mode=cc_refinenet cat=wood fold=0 seed=42 contour=slic_zero mean_K=523.8
+[2026-12-06T00:28:40+08:00] EPOCH wood 01/20 L=0.2381 p+=0.857 p-=0.148 sec=1.86
+[2026-12-06T00:28:45+08:00] EPOCH wood 05/20 L=0.1121 p+=0.937 p-=0.028 sec=1.24
+[2026-12-06T00:28:51+08:00] EPOCH wood 10/20 L=0.0823 p+=0.963 p-=0.021 sec=1.24
+[2026-12-06T00:28:57+08:00] EPOCH wood 15/20 L=0.0743 p+=0.965 p-=0.020 sec=1.23
+[2026-12-06T00:29:03+08:00] EPOCH wood 20/20 L=0.0728 p+=0.966 p-=0.019 sec=1.24
+[2026-12-06T00:29:17+08:00] DONE exp=ablation_no_dc_channel cat=wood params=561939 Rec@1%FPR=0.6110 CalibRec=0.9484 CalibFPR=0.1679 P-AUROC=0.9665 AUPRO=0.9604

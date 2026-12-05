@@ -1,0 +1,5 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_self_attention
+
+model:
+  use_self_attention: false

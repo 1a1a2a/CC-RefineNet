@@ -1,0 +1,88 @@
+experiment_name: ablation_no_prototypes
+mode: cc_refinenet
+paths:
+  data_root: /home/share/projects/ASCL/data/mvtec_anomaly_detection
+  dinov2_repo: /home/share/.cache/torch/hub/facebookresearch_dinov2_main
+  cache_dir: /home/share/projects/output/CC-RefineNet-20261205/worktree/cache
+  output_dir: /home/share/projects/output/CC-RefineNet-20261205/worktree/outputs
+data:
+  category: screw
+  folds:
+  - 0
+  seeds:
+  - 42
+  image_size: 518
+  normal_seed: 42
+  bank_fraction: 0.75
+noise:
+  selected_image_fraction: 0.3
+  erased_area_fraction: 0.3
+  seed_base: 42
+backbone:
+  hub_model: dinov2_vitl14
+  layers:
+  - 8
+  - 10
+  - 12
+  grid_size: 37
+  output_dim: 3072
+  autocast_fp16: true
+memory_bank:
+  coreset_ratio: 0.01
+  max_candidates: 100000
+  seed: 42
+  exclude_same_source: true
+  smooth_sigma: 4.0
+  gaussian_truncate: 4.0
+  low_quantile: 0.005
+  high_quantile: 0.99
+  dc_clip_max: 1.5
+contour:
+  method: slic_zero
+  pool_grid_size: 148
+  max_regions: 512
+  n_segments: 512
+  compactness: 15.0
+  sigma: 1.0
+  fz_scale: 120.0
+  fz_sigma: 0.8
+  fz_min_size: 120
+  ws_compactness: 0.001
+  grid_divisions: 22
+model:
+  use_dc_channel: true
+  token_dim: 96
+  transformer_layers: 2
+  attention_heads: 2
+  ffn_dim: 192
+  dropout: 0.1
+  num_prototypes: 32
+  prototype_temperature: 0.07
+  use_max_pool: true
+  use_geometry: true
+  use_learnable_prototypes: false
+  use_self_attention: true
+  use_base_residual: true
+train:
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  hard_neg_weight: 0.5
+  hard_neg_fraction: 0.02
+  pu_mode: base_threshold
+  self_trim_fraction: 0.1
+  safe_bg_threshold: 0.85
+  same_img_neg_weight: 0.5
+  pos_loss_weight: 0.5
+  residual_l2_weight: 0.001
+  eval_checkpoint: last
+metrics:
+  fpr: 0.01
+  aupro_fpr_limit: 0.3
+  aupro_thresholds: 512
+runtime:
+  device: cuda:0
+  deterministic: false
+  checkpoint_interval: 5
+  keep_features_on_gpu: true
+config_sha256: e31b34d0432cfed1903558e982399e3652e0e0e8ac776dfa8b236abc251037c6

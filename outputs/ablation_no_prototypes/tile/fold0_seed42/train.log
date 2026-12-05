@@ -1,0 +1,7 @@
+[2026-12-06T00:39:01+08:00] START exp=ablation_no_prototypes mode=cc_refinenet cat=tile fold=0 seed=42 contour=slic_zero mean_K=520.2
+[2026-12-06T00:39:04+08:00] EPOCH tile 01/20 L=0.2267 p+=0.847 p-=0.123 sec=1.84
+[2026-12-06T00:39:11+08:00] EPOCH tile 05/20 L=0.0908 p+=0.959 p-=0.021 sec=1.75
+[2026-12-06T00:39:20+08:00] EPOCH tile 10/20 L=0.0751 p+=0.968 p-=0.019 sec=1.76
+[2026-12-06T00:39:28+08:00] EPOCH tile 15/20 L=0.0686 p+=0.970 p-=0.019 sec=1.77
+[2026-12-06T00:39:37+08:00] EPOCH tile 20/20 L=0.0670 p+=0.971 p-=0.019 sec=1.74
+[2026-12-06T00:40:00+08:00] DONE exp=ablation_no_prototypes cat=tile params=484851 Rec@1%FPR=0.6893 CalibRec=0.8880 CalibFPR=0.0904 P-AUROC=0.9554 AUPRO=0.9169

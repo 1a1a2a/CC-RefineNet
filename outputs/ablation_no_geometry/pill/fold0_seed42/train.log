@@ -1,0 +1,7 @@
+[2026-12-06T00:40:48+08:00] START exp=ablation_no_geometry mode=cc_refinenet cat=pill fold=0 seed=42 contour=slic_zero mean_K=528.6
+[2026-12-06T00:40:53+08:00] EPOCH pill 01/20 L=0.2622 p+=0.816 p-=0.113 sec=3.71
+[2026-12-06T00:41:04+08:00] EPOCH pill 05/20 L=0.1467 p+=0.921 p-=0.031 sec=2.75
+[2026-12-06T00:41:18+08:00] EPOCH pill 10/20 L=0.0827 p+=0.961 p-=0.019 sec=2.73
+[2026-12-06T00:41:31+08:00] EPOCH pill 15/20 L=0.0687 p+=0.970 p-=0.017 sec=2.73
+[2026-12-06T00:41:45+08:00] EPOCH pill 20/20 L=0.0659 p+=0.971 p-=0.016 sec=2.72
+[2026-12-06T00:42:12+08:00] DONE exp=ablation_no_geometry cat=pill params=554787 Rec@1%FPR=0.6150 CalibRec=0.8937 CalibFPR=0.1356 P-AUROC=0.9526 AUPRO=0.9626

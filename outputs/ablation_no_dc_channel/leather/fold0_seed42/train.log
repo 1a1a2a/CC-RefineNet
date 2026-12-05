@@ -1,0 +1,7 @@
+[2026-12-06T00:26:05+08:00] START exp=ablation_no_dc_channel mode=cc_refinenet cat=leather fold=0 seed=42 contour=slic_zero mean_K=528.3
+[2026-12-06T00:26:08+08:00] EPOCH leather 01/20 L=0.1206 p+=0.961 p-=0.106 sec=2.67
+[2026-12-06T00:26:15+08:00] EPOCH leather 05/20 L=0.0393 p+=0.995 p-=0.016 sec=1.75
+[2026-12-06T00:26:24+08:00] EPOCH leather 10/20 L=0.0337 p+=0.998 p-=0.015 sec=1.74
+[2026-12-06T00:26:33+08:00] EPOCH leather 15/20 L=0.0359 p+=0.995 p-=0.015 sec=1.73
+[2026-12-06T00:26:42+08:00] EPOCH leather 20/20 L=0.0310 p+=0.998 p-=0.014 sec=1.71
+[2026-12-06T00:27:08+08:00] DONE exp=ablation_no_dc_channel cat=leather params=561939 Rec@1%FPR=0.9980 CalibRec=1.0000 CalibFPR=0.1267 P-AUROC=0.9990 AUPRO=0.9968

@@ -1,0 +1,7 @@
+[2026-12-06T00:41:48+08:00] START exp=ablation_no_geometry mode=cc_refinenet cat=grid fold=0 seed=42 contour=slic_zero mean_K=515.8
+[2026-12-06T00:41:50+08:00] EPOCH grid 01/20 L=0.2426 p+=0.852 p-=0.160 sec=1.73
+[2026-12-06T00:41:55+08:00] EPOCH grid 05/20 L=0.0796 p+=0.963 p-=0.020 sec=1.05
+[2026-12-06T00:42:00+08:00] EPOCH grid 10/20 L=0.0718 p+=0.972 p-=0.018 sec=1.05
+[2026-12-06T00:42:05+08:00] EPOCH grid 15/20 L=0.0666 p+=0.973 p-=0.017 sec=1.06
+[2026-12-06T00:42:11+08:00] EPOCH grid 20/20 L=0.0649 p+=0.974 p-=0.017 sec=1.08
+[2026-12-06T00:42:27+08:00] DONE exp=ablation_no_geometry cat=grid params=554787 Rec@1%FPR=0.8427 CalibRec=0.9897 CalibFPR=0.1116 P-AUROC=0.9916 AUPRO=0.9640

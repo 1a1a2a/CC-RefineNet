@@ -1,0 +1,5 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_max_pool
+
+model:
+  use_max_pool: false

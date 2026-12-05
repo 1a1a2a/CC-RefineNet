@@ -1,0 +1,7 @@
+[2026-12-06T00:49:34+08:00] START exp=ablation_no_max_pool mode=cc_refinenet cat=metal_nut fold=0 seed=42 contour=slic_zero mean_K=528.1
+[2026-12-06T00:49:38+08:00] EPOCH metal_nut 01/20 L=0.2960 p+=0.800 p-=0.136 sec=2.76
+[2026-12-06T00:49:46+08:00] EPOCH metal_nut 05/20 L=0.1266 p+=0.934 p-=0.034 sec=2.12
+[2026-12-06T00:49:57+08:00] EPOCH metal_nut 10/20 L=0.1035 p+=0.945 p-=0.026 sec=2.13
+[2026-12-06T00:50:08+08:00] EPOCH metal_nut 15/20 L=0.0923 p+=0.954 p-=0.023 sec=2.16
+[2026-12-06T00:50:19+08:00] EPOCH metal_nut 20/20 L=0.0893 p+=0.953 p-=0.022 sec=2.12
+[2026-12-06T00:50:41+08:00] DONE exp=ablation_no_max_pool cat=metal_nut params=552819 Rec@1%FPR=0.9410 CalibRec=0.9896 CalibFPR=0.1182 P-AUROC=0.9939 AUPRO=0.9780

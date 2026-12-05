@@ -1,0 +1,7 @@
+[2026-12-06T00:40:05+08:00] START exp=ablation_no_prototypes mode=cc_refinenet cat=toothbrush fold=0 seed=42 contour=slic_zero mean_K=526.9
+[2026-12-06T00:40:07+08:00] EPOCH toothbrush 01/20 L=0.4189 p+=0.680 p-=0.214 sec=1.02
+[2026-12-06T00:40:09+08:00] EPOCH toothbrush 05/20 L=0.1655 p+=0.895 p-=0.033 sec=0.41
+[2026-12-06T00:40:11+08:00] EPOCH toothbrush 10/20 L=0.1042 p+=0.944 p-=0.023 sec=0.40
+[2026-12-06T00:40:13+08:00] EPOCH toothbrush 15/20 L=0.0934 p+=0.957 p-=0.022 sec=0.41
+[2026-12-06T00:40:15+08:00] EPOCH toothbrush 20/20 L=0.0916 p+=0.957 p-=0.020 sec=0.40
+[2026-12-06T00:40:23+08:00] DONE exp=ablation_no_prototypes cat=toothbrush params=484851 Rec@1%FPR=0.9385 CalibRec=0.9697 CalibFPR=0.0412 P-AUROC=0.9945 AUPRO=0.9506

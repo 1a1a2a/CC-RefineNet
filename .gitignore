@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data caches, external baselines, checkpoints, and experiment outputs
+baselines/
+cache/
+outputs/
+*.pt
+*.pth
+*.npz
+*.log
+.DS_Store

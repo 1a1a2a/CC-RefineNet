@@ -1,0 +1,7 @@
+[2026-12-06T00:46:36+08:00] START exp=ablation_no_max_pool mode=cc_refinenet cat=screw fold=0 seed=42 contour=slic_zero mean_K=528.8
+[2026-12-06T00:46:41+08:00] EPOCH screw 01/20 L=0.3843 p+=0.724 p-=0.158 sec=4.10
+[2026-12-06T00:46:53+08:00] EPOCH screw 05/20 L=0.1978 p+=0.885 p-=0.034 sec=2.93
+[2026-12-06T00:47:08+08:00] EPOCH screw 10/20 L=0.1412 p+=0.924 p-=0.028 sec=2.95
+[2026-12-06T00:47:23+08:00] EPOCH screw 15/20 L=0.1014 p+=0.953 p-=0.020 sec=2.91
+[2026-12-06T00:47:37+08:00] EPOCH screw 20/20 L=0.0949 p+=0.956 p-=0.019 sec=2.91
+[2026-12-06T00:48:14+08:00] DONE exp=ablation_no_max_pool cat=screw params=552819 Rec@1%FPR=0.9819 CalibRec=0.9929 CalibFPR=0.1133 P-AUROC=0.9976 AUPRO=0.9763

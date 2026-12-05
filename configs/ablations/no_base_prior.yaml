@@ -1,0 +1,11 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_base_prior
+
+model:
+  use_dc_channel: false
+  use_base_residual: false
+
+train:
+  pu_mode: self_trim
+  self_trim_fraction: 0.10
+  residual_l2_weight: 0.0

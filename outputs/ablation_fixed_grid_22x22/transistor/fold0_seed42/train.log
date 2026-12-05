@@ -1,0 +1,7 @@
+[2026-12-06T00:23:22+08:00] START exp=ablation_fixed_grid_22x22 mode=cc_refinenet cat=transistor fold=0 seed=42 contour=grid mean_K=484.0
+[2026-12-06T00:23:24+08:00] EPOCH transistor 01/20 L=0.5558 p+=0.575 p-=0.265 sec=1.27
+[2026-12-06T00:23:27+08:00] EPOCH transistor 05/20 L=0.2558 p+=0.847 p-=0.058 sec=0.68
+[2026-12-06T00:23:30+08:00] EPOCH transistor 10/20 L=0.1746 p+=0.919 p-=0.033 sec=0.57
+[2026-12-06T00:23:33+08:00] EPOCH transistor 15/20 L=0.1478 p+=0.923 p-=0.024 sec=0.58
+[2026-12-06T00:23:36+08:00] EPOCH transistor 20/20 L=0.1433 p+=0.929 p-=0.024 sec=0.58
+[2026-12-06T00:24:03+08:00] DONE exp=ablation_fixed_grid_22x22 cat=transistor params=562035 Rec@1%FPR=0.6552 CalibRec=0.9163 CalibFPR=0.0743 P-AUROC=0.9746 AUPRO=0.9464

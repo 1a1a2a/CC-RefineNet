@@ -1,0 +1,7 @@
+[2026-12-06T00:10:18+08:00] START exp=ablation_full_final mode=cc_refinenet cat=cable fold=0 seed=42 contour=slic_zero mean_K=521.9
+[2026-12-06T00:10:21+08:00] EPOCH cable 01/20 L=0.4025 p+=0.699 p-=0.202 sec=2.58
+[2026-12-06T00:10:29+08:00] EPOCH cable 05/20 L=0.1831 p+=0.882 p-=0.040 sec=1.73
+[2026-12-06T00:10:38+08:00] EPOCH cable 10/20 L=0.1433 p+=0.917 p-=0.029 sec=1.80
+[2026-12-06T00:10:47+08:00] EPOCH cable 15/20 L=0.1158 p+=0.941 p-=0.024 sec=1.83
+[2026-12-06T00:10:56+08:00] EPOCH cable 20/20 L=0.1103 p+=0.942 p-=0.023 sec=1.83
+[2026-12-06T00:11:30+08:00] DONE exp=ablation_full_final cat=cable params=562035 Rec@1%FPR=0.8522 CalibRec=0.9621 CalibFPR=0.1832 P-AUROC=0.9762 AUPRO=0.9521

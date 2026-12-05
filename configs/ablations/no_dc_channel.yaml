@@ -1,0 +1,5 @@
+base_config: ../default.yaml
+experiment_name: ablation_no_dc_channel
+
+model:
+  use_dc_channel: false

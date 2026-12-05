@@ -1,0 +1,17 @@
+diff --git a/engines/bgad_fas_train_engine.py b/engines/bgad_fas_train_engine.py
+index 5a79998..4e31b75 100644
+--- a/engines/bgad_fas_train_engine.py
++++ b/engines/bgad_fas_train_engine.py
+@@ -29,0 +30 @@ def train_meta_epoch(args, epoch, data_loader, encoder, decoders, optimizer):
++    epoch_loss, epoch_count = 0.0, 0
+@@ -128,2 +129,4 @@ def train_meta_epoch(args, epoch, data_loader, encoder, decoders, optimizer):
+-        # mean_loss = total_loss / loss_count
+-        # print('Epoch: {:d}.{:d} \t train loss: {:.4f}, lr={:.6f}'.format(epoch, sub_epoch, mean_loss, lr))
++        epoch_loss += total_loss
++        epoch_count += loss_count
++
++    return epoch_loss / epoch_count
+@@ -239 +242 @@ def train(args):
+-    return img_auc_obs.max_score, pix_auc_obs.max_score, pix_pro_obs.max_score
+\ No newline at end of file
++    return img_auc_obs.max_score, pix_auc_obs.max_score, pix_pro_obs.max_score

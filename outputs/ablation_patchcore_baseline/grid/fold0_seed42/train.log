@@ -1,0 +1,2 @@
+[2026-12-06T00:15:21+08:00] START exp=ablation_patchcore_baseline mode=patchcore_baseline cat=grid fold=0 seed=42
+[2026-12-06T00:15:39+08:00] DONE exp=ablation_patchcore_baseline cat=grid params=0 Rec@1%FPR=0.7765 CalibRec=0.9072 CalibFPR=0.0347 P-AUROC=0.9811 AUPRO=0.9382

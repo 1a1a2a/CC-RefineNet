@@ -1,0 +1,7 @@
+[2026-12-06T00:19:39+08:00] START exp=ablation_fixed_grid_22x22 mode=cc_refinenet cat=zipper fold=0 seed=42 contour=grid mean_K=484.0
+[2026-12-06T00:19:44+08:00] EPOCH zipper 01/20 L=0.2699 p+=0.816 p-=0.131 sec=3.45
+[2026-12-06T00:19:54+08:00] EPOCH zipper 05/20 L=0.1333 p+=0.928 p-=0.031 sec=2.68
+[2026-12-06T00:20:08+08:00] EPOCH zipper 10/20 L=0.1053 p+=0.946 p-=0.023 sec=2.66
+[2026-12-06T00:20:21+08:00] EPOCH zipper 15/20 L=0.0914 p+=0.954 p-=0.020 sec=2.67
+[2026-12-06T00:20:35+08:00] EPOCH zipper 20/20 L=0.0872 p+=0.957 p-=0.020 sec=2.72
+[2026-12-06T00:21:01+08:00] DONE exp=ablation_fixed_grid_22x22 cat=zipper params=562035 Rec@1%FPR=0.9736 CalibRec=0.9994 CalibFPR=0.2331 P-AUROC=0.9980 AUPRO=0.9903

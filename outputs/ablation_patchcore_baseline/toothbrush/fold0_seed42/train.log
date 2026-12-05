@@ -1,0 +1,2 @@
+[2026-12-06T00:17:34+08:00] START exp=ablation_patchcore_baseline mode=patchcore_baseline cat=toothbrush fold=0 seed=42
+[2026-12-06T00:17:41+08:00] DONE exp=ablation_patchcore_baseline cat=toothbrush params=0 Rec@1%FPR=0.8470 CalibRec=0.8844 CalibFPR=0.0154 P-AUROC=0.9897 AUPRO=0.9627

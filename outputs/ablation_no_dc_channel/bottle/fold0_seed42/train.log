@@ -1,0 +1,7 @@
+[2026-12-06T00:28:32+08:00] START exp=ablation_no_dc_channel mode=cc_refinenet cat=bottle fold=0 seed=42 contour=slic_zero mean_K=520.1
+[2026-12-06T00:28:35+08:00] EPOCH bottle 01/20 L=0.3025 p+=0.798 p-=0.187 sec=2.10
+[2026-12-06T00:28:41+08:00] EPOCH bottle 05/20 L=0.1207 p+=0.940 p-=0.042 sec=1.29
+[2026-12-06T00:28:47+08:00] EPOCH bottle 10/20 L=0.0776 p+=0.963 p-=0.021 sec=1.29
+[2026-12-06T00:28:54+08:00] EPOCH bottle 15/20 L=0.0693 p+=0.969 p-=0.019 sec=1.31
+[2026-12-06T00:29:00+08:00] EPOCH bottle 20/20 L=0.0679 p+=0.970 p-=0.019 sec=1.29
+[2026-12-06T00:29:14+08:00] DONE exp=ablation_no_dc_channel cat=bottle params=561939 Rec@1%FPR=0.9873 CalibRec=1.0000 CalibFPR=0.1197 P-AUROC=0.9990 AUPRO=0.9917

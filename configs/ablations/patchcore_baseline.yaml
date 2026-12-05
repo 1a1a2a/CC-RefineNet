@@ -1,0 +1,3 @@
+base_config: ../default.yaml
+experiment_name: ablation_patchcore_baseline
+mode: patchcore_baseline

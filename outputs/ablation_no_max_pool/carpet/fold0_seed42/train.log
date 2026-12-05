@@ -1,0 +1,7 @@
+[2026-12-06T00:48:20+08:00] START exp=ablation_no_max_pool mode=cc_refinenet cat=carpet fold=0 seed=42 contour=slic_zero mean_K=526.6
+[2026-12-06T00:48:24+08:00] EPOCH carpet 01/20 L=0.2396 p+=0.859 p-=0.141 sec=2.30
+[2026-12-06T00:48:30+08:00] EPOCH carpet 05/20 L=0.1218 p+=0.933 p-=0.026 sec=1.54
+[2026-12-06T00:48:38+08:00] EPOCH carpet 10/20 L=0.1043 p+=0.947 p-=0.023 sec=1.72
+[2026-12-06T00:48:46+08:00] EPOCH carpet 15/20 L=0.0929 p+=0.952 p-=0.020 sec=1.73
+[2026-12-06T00:48:54+08:00] EPOCH carpet 20/20 L=0.0850 p+=0.960 p-=0.019 sec=1.46
+[2026-12-06T00:49:21+08:00] DONE exp=ablation_no_max_pool cat=carpet params=552819 Rec@1%FPR=0.9850 CalibRec=0.9968 CalibFPR=0.1190 P-AUROC=0.9974 AUPRO=0.9935
