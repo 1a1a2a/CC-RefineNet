@@ -48,6 +48,7 @@ def main() -> None:
     from utils import load_prototype_features
 
     protocol, split, fold = prepare_category(args.config, args.category)
+    torch.backends.cudnn.benchmark = False
     device = torch.device(args.device)
     settings = {
         "upstream": "xcyao00/PRNet (community implementation)",
@@ -66,6 +67,7 @@ def main() -> None:
         "augmentation": args.augmentation,
         "dtd_images": str(dtd_path) if dtd_path else None,
         "device": str(device),
+        "cudnn_benchmark": torch.backends.cudnn.benchmark,
     }
     run = BaselineRun("baseline_prnet", protocol, split, fold, settings)
     staging, bank_fit_rows, defect_rows = stage_copy_paste_inputs(run, upstream / "fg_mask.zip")
