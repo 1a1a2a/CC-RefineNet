@@ -18,7 +18,28 @@ import yaml
 from run_all15 import ALL_15_CATEGORIES, PROJECT_ROOT, _assign_buckets
 from verify_ablations import METRICS, mask_hashes
 from cc_refinenet.config import DEFAULT_CONFIG_PATH, load_config
-from cc_refinenet.utils import atomic_json
+from cc_refinenet.utils import atomic_json, canonical_sha256
+
+
+def _verified_result(output: Path, experiment_name: str, category: str, mask_hash: str) -> tuple[dict, dict]:
+    row = json.loads((output / "result.json").read_text())
+    locked = yaml.safe_load((output / "config_resolved.yaml").read_text())
+    expected_sha = canonical_sha256({key: value for key, value in locked.items() if key != "config_sha256"})
+    if (
+        row["experiment_name"] != experiment_name
+        or (row["category"], row["fold_id"], row["seed"]) != (category, 0, 42)
+        or row["noisy_mask_sha256"] != mask_hash
+        or row["config_sha256"] != locked["config_sha256"]
+        or row["config_sha256"] != expected_sha
+        or row["epochs_completed"] != locked["baseline"]["epochs"]
+    ):
+        raise ValueError(f"Result does not match the experiment protocol for {category}")
+    for weight in ("last.pt", "best_train_loss.pt", "checkpoint.pt"):
+        if not (output / "weights" / weight).is_file():
+            raise FileNotFoundError(output / "weights" / weight)
+    if any(not math.isfinite(row["metrics"][key]) for key in METRICS.values()):
+        raise ValueError(f"Non-finite metrics for {category}")
+    return row, locked
 
 
 def main() -> None:
@@ -41,7 +62,34 @@ def main() -> None:
     directory = Path(cfg["paths"]["output_dir"]) / experiment_name
     launcher_logs = directory / "_launcher_logs"
     launcher_logs.mkdir(parents=True, exist_ok=True)
-    categories = _assign_buckets(ALL_15_CATEGORIES, len(args.gpus))
+    masks = mask_hashes(cfg)
+    pending = list(ALL_15_CATEGORIES)
+    if "--no-resume" not in entry_options:
+        protocol = argparse.ArgumentParser(add_help=False)
+        protocol.add_argument("--preset")
+        protocol.add_argument("--augmentation")
+        protocol.add_argument("--dtd-images", type=Path)
+        protocol.add_argument("--score-reference")
+        requested = vars(protocol.parse_args(entry_options))
+        if requested["dtd_images"] is not None:
+            requested["dtd_images"] = str(requested["dtd_images"].resolve())
+        pending = []
+        for category in ALL_15_CATEGORIES:
+            output = directory / category / "fold0_seed42"
+            if not (output / "result.json").is_file():
+                pending.append(category)
+                continue
+            _, locked = _verified_result(output, experiment_name, category, masks[category])
+            if (
+                locked["data"] != {**cfg["data"], "category": category}
+                or locked["data_root"] != cfg["paths"]["data_root"]
+                or locked["noise"] != cfg["noise"]
+                or locked["metrics"] != cfg["metrics"]
+                or any(value is not None and locked["baseline"].get(key) != value for key, value in requested.items())
+            ):
+                raise ValueError(f"Completed run for {category} uses a different configuration")
+            print(f"{experiment_name} {category} already complete and verified", flush=True)
+    categories = _assign_buckets(pending, len(args.gpus))
     entry = PROJECT_ROOT / "scripts" / f"run_baseline_{args.method}.py"
 
     def run_gpu(gpu: int, bucket: list[str]) -> None:
@@ -70,25 +118,10 @@ def main() -> None:
         for job in running:
             job.result()
 
-    masks = mask_hashes(cfg)
     results = {}
     for category in ALL_15_CATEGORIES:
         output = directory / category / "fold0_seed42"
-        row = json.loads((output / "result.json").read_text())
-        locked = yaml.safe_load((output / "config_resolved.yaml").read_text())
-        if (
-            row["experiment_name"] != experiment_name
-            or (row["category"], row["fold_id"], row["seed"]) != (category, 0, 42)
-            or row["noisy_mask_sha256"] != masks[category]
-            or row["config_sha256"] != locked["config_sha256"]
-            or row["epochs_completed"] != locked["baseline"]["epochs"]
-        ):
-            raise ValueError(f"Result does not match the experiment protocol for {category}")
-        for weight in ("last.pt", "best_train_loss.pt", "checkpoint.pt"):
-            if not (output / "weights" / weight).is_file():
-                raise FileNotFoundError(output / "weights" / weight)
-        if any(not math.isfinite(row["metrics"][key]) for key in METRICS.values()):
-            raise ValueError(f"Non-finite metrics for {category}")
+        row, _ = _verified_result(output, experiment_name, category, masks[category])
         results[category] = row
 
     identities = {(row["backbone"], tuple(row["input_size"]), row["trainable_params"]) for row in results.values()}
