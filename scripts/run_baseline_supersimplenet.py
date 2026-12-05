@@ -88,15 +88,16 @@ def main() -> None:
             self.normal_order = self.sample_normal_images()
 
         def sample_normal_images(self):
+            replace = self.positive_count > self.num_normal
             probability = None
             if self.frequency.max() > 0:
                 probability = 1 - self.frequency / self.frequency.max()
                 probability = (probability - np.median(probability) + 1) ** (np.log(self.num_normal) * 4)
                 probability = probability / probability.sum()
-                if np.count_nonzero(probability) < self.positive_count:
+                if not replace and np.count_nonzero(probability) < self.positive_count:
                     probability = None
             return np.random.choice(self.num_normal, self.positive_count,
-                                    replace=self.positive_count > self.num_normal, p=probability)
+                                    replace=replace, p=probability)
 
         def __len__(self) -> int:
             return self.positive_count * 2
