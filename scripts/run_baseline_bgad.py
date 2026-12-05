@@ -85,8 +85,21 @@ def main() -> None:
         Image.ANTIALIAS = Image.Resampling.LANCZOS
 
     class CopyPasteDataset(MVTecFSCopyPasteDataset):
+        def __init__(self, config):
+            super().__init__(config)
+            self.direct_end = len(self.n_imgs) + self.anomaly_nums * self.reuse_times
+            load = super().__getitem__
+            self.direct_items = [load(i) for i in range(len(self.n_imgs) + self.anomaly_nums)]
+
         def load_dataset_folder(self):
             return (*map(list, zip(*bank_fit_rows)), *map(list, zip(*defect_rows)))
+
+        def __getitem__(self, index):
+            if index >= self.direct_end:
+                return super().__getitem__(index)
+            if index >= len(self.n_imgs):
+                index = len(self.n_imgs) + (index - len(self.n_imgs)) % self.anomaly_nums
+            return self.direct_items[index]
 
     paste_dataset = CopyPasteDataset(preset)
     os.chdir(staging)
