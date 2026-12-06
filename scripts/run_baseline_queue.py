@@ -39,7 +39,7 @@ def running_jobs() -> set[tuple[int, Job]]:
             argv = (proc / "cmdline").read_bytes().decode(errors="replace").split("\0")
             if len(argv) < 2 or "--category" not in argv:
                 continue
-            script = Path(argv[1])
+            script = Path(next((arg for arg in argv[1:] if not arg.startswith("-")), ""))
             if not script.is_absolute():
                 if not (proc / "cwd").readlink().is_relative_to(PROJECT_ROOT):
                     continue
