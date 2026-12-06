@@ -135,6 +135,7 @@ def main() -> None:
 
     protocol_notes = [
         "MVTec AD 15 类宏平均。`fold=0`，`seed=42`。逐类指标见各实验的 `summary_15class.json`。",
+        "各方法共用训练、校准和测试划分。统一在 518×518 上评测，Rec@1%FPR 的上限为 1%，AUPRO 积分至 30% FPR，使用 512 个阈值。",
         "各实验的训练掩码 SHA-256 已与从原始数据重新生成的折内掩码逐类核对。",
     ]
     ablation_path = output_dir / "ablation_verified.md"
