@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "cable",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "3aee3dbf1fcc2de686a31c712d949cfd67413ed034e5aaf8a78b992f5acdc7be",
+  "noisy_mask_sha256": "9e5ac8219c4c2f829a4ac1ed2fd21adaa5260ebc42042724960e78c796f13003",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.4973020906323361,
+    "tau_1pct": 0.23945572972297668,
+    "actual_fpr": 0.00999999795360453,
+    "p_auroc": 0.9187069247558276,
+    "aupro": 0.815371869705278,
+    "calib_tau_1pct": 0.18603786826133728,
+    "calib_actual_fpr": 0.009999970717703756,
+    "test_fpr_at_calib_tau": 0.016972394739044674,
+    "test_recall_at_calib_tau": 0.5553774104028851
+  }
+}

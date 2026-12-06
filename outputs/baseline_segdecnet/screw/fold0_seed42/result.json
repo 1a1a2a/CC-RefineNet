@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "screw",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "42d6eb3bc479eb742f7cd9e5db167e3ac6a333ca96c2a5fe28368bd3275f742d",
+  "noisy_mask_sha256": "347155cde7d64f5c9db50ee40c5f31f531dd89e0d987a4df4cfd795cd1fb6e1c",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.5391663672296083,
+    "tau_1pct": 0.07675781846046448,
+    "actual_fpr": 0.00999998869233657,
+    "p_auroc": 0.9398421357464811,
+    "aupro": 0.8730846633423222,
+    "calib_tau_1pct": 0.07260085642337799,
+    "calib_actual_fpr": 0.009999990682905741,
+    "test_fpr_at_calib_tau": 0.011548686275662742,
+    "test_recall_at_calib_tau": 0.5616241466043838
+  }
+}

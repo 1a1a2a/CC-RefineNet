@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "transistor",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "9157be0f87892faa00a0ebd952032d20681144d133a61cbf9899bf40a7cd8e84",
+  "noisy_mask_sha256": "16f984f42784fca4eb946eb2924d8c93952911933db0171c0b9854f95f1812fd",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.38260061176752835,
+    "tau_1pct": 1.8602756261825562,
+    "actual_fpr": 0.009999995073602837,
+    "p_auroc": 0.8940611329321477,
+    "aupro": 0.835846708266997,
+    "calib_tau_1pct": 1.8484139442443848,
+    "calib_actual_fpr": 0.009999949371261384,
+    "test_fpr_at_calib_tau": 0.0117750744994411,
+    "test_recall_at_calib_tau": 0.3950724438998895
+  }
+}

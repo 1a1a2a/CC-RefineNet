@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "pill",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "57aff479c404fa1d416028ad4c8e9d555b8377f8c099bbc6f219589e178c077e",
+  "noisy_mask_sha256": "b577b25e15cddc217c5c5b0c701275e3dda748709d705be4b965911cd2ef1531",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.6663115796099288,
+    "tau_1pct": 2.135183095932007,
+    "actual_fpr": 0.009999952520682042,
+    "p_auroc": 0.9746963860918597,
+    "aupro": 0.976652667915543,
+    "calib_tau_1pct": 2.044853687286377,
+    "calib_actual_fpr": 0.009999995550044534,
+    "test_fpr_at_calib_tau": 0.02118623136146338,
+    "test_recall_at_calib_tau": 0.7535003332808806
+  }
+}

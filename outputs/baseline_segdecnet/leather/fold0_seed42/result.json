@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "leather",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "5d8ae1855b90f211d0b9d22f2d9633dfcfc53ac716e69e1517b047a5d6805ab6",
+  "noisy_mask_sha256": "b4da5b742f8035e1056e47852ad76d6625d9e233ba5ebc60e09b76a12ea8af28",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9198318526027071,
+    "tau_1pct": 0.13148191571235657,
+    "actual_fpr": 0.009999992424576104,
+    "p_auroc": 0.9948024456235204,
+    "aupro": 0.9866000915878825,
+    "calib_tau_1pct": 0.06345642358064651,
+    "calib_actual_fpr": 0.009999960898751962,
+    "test_fpr_at_calib_tau": 0.03728677751964821,
+    "test_recall_at_calib_tau": 0.9902212151928925
+  }
+}

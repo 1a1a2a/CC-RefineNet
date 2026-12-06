@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "toothbrush",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "0e4881402f1693f9722174d9791aac9c18e6986e0f015081b13fbf7a1df521ad",
+  "noisy_mask_sha256": "612caf1307670075767d52c56711cf1cccfe523d31487f34d49ae196d2944a86",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.5563423022455999,
+    "tau_1pct": 2.1764137744903564,
+    "actual_fpr": 0.009999930017900055,
+    "p_auroc": 0.9723074310556784,
+    "aupro": 0.8883229887402709,
+    "calib_tau_1pct": 2.1712124347686768,
+    "calib_actual_fpr": 0.009999850926491853,
+    "test_fpr_at_calib_tau": 0.01132993129293978,
+    "test_recall_at_calib_tau": 0.5756063569132556
+  }
+}

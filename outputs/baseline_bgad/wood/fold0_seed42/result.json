@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "wood",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "4cbb7c013b18450c9ae51500567010bb65d56594394b5b2392bf1ec0558f47f1",
+  "noisy_mask_sha256": "5b029e261e5730877f2274c43ec0f142096f8a22d752e3d6cf1d5d0f16d3623c",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.5993682880606443,
+    "tau_1pct": 1.7950971126556396,
+    "actual_fpr": 0.009999936975594526,
+    "p_auroc": 0.9520306597390186,
+    "aupro": 0.9332821917100663,
+    "calib_tau_1pct": 1.473312258720398,
+    "calib_actual_fpr": 0.009999886992663179,
+    "test_fpr_at_calib_tau": 0.0397056663303749,
+    "test_recall_at_calib_tau": 0.7759520375689818
+  }
+}

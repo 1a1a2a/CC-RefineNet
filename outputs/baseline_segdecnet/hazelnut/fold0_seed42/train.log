@@ -1,0 +1,106 @@
+[2026-12-06T01:17:47+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T01:17:47+08:00] START baseline_segdecnet hazelnut mask_sha=33e5e5d1a23aa774fcb0c2ba77a1c3f8dec2c58047e331c9fff3c3472e51637e
+[2026-12-06T01:17:47+08:00] Returning seg_loss_weight 1.0 and dec_loss_weight 0.0
+[2026-12-06T01:17:55+08:00] EPOCH hazelnut 1/50 loss=0.606282 sec=7.75
+[2026-12-06T01:17:55+08:00] Returning seg_loss_weight 0.98 and dec_loss_weight 0.02
+[2026-12-06T01:18:00+08:00] EPOCH hazelnut 2/50 loss=0.437671 sec=5.21
+[2026-12-06T01:18:00+08:00] Returning seg_loss_weight 0.96 and dec_loss_weight 0.04
+[2026-12-06T01:18:05+08:00] EPOCH hazelnut 3/50 loss=0.346023 sec=5.23
+[2026-12-06T01:18:05+08:00] Returning seg_loss_weight 0.94 and dec_loss_weight 0.06
+[2026-12-06T01:18:11+08:00] EPOCH hazelnut 4/50 loss=0.283310 sec=5.25
+[2026-12-06T01:18:11+08:00] Returning seg_loss_weight 0.92 and dec_loss_weight 0.08
+[2026-12-06T01:18:16+08:00] EPOCH hazelnut 5/50 loss=0.237430 sec=5.33
+[2026-12-06T01:18:16+08:00] Returning seg_loss_weight 0.9 and dec_loss_weight 0.1
+[2026-12-06T01:18:21+08:00] EPOCH hazelnut 6/50 loss=0.203529 sec=5.38
+[2026-12-06T01:18:21+08:00] Returning seg_loss_weight 0.88 and dec_loss_weight 0.12
+[2026-12-06T01:18:27+08:00] EPOCH hazelnut 7/50 loss=0.180631 sec=5.37
+[2026-12-06T01:18:27+08:00] Returning seg_loss_weight 0.86 and dec_loss_weight 0.14
+[2026-12-06T01:18:32+08:00] EPOCH hazelnut 8/50 loss=0.158000 sec=5.46
+[2026-12-06T01:18:32+08:00] Returning seg_loss_weight 0.84 and dec_loss_weight 0.16
+[2026-12-06T01:18:38+08:00] EPOCH hazelnut 9/50 loss=0.147144 sec=5.46
+[2026-12-06T01:18:38+08:00] Returning seg_loss_weight 0.8200000000000001 and dec_loss_weight 0.18
+[2026-12-06T01:18:43+08:00] EPOCH hazelnut 10/50 loss=0.127827 sec=5.54
+[2026-12-06T01:18:43+08:00] Returning seg_loss_weight 0.8 and dec_loss_weight 0.2
+[2026-12-06T01:18:49+08:00] EPOCH hazelnut 11/50 loss=0.116063 sec=5.46
+[2026-12-06T01:18:49+08:00] Returning seg_loss_weight 0.78 and dec_loss_weight 0.22
+[2026-12-06T01:18:54+08:00] EPOCH hazelnut 12/50 loss=0.106289 sec=5.44
+[2026-12-06T01:18:54+08:00] Returning seg_loss_weight 0.76 and dec_loss_weight 0.24
+[2026-12-06T01:18:59+08:00] EPOCH hazelnut 13/50 loss=0.102599 sec=5.38
+[2026-12-06T01:18:59+08:00] Returning seg_loss_weight 0.74 and dec_loss_weight 0.26
+[2026-12-06T01:19:05+08:00] EPOCH hazelnut 14/50 loss=0.094328 sec=5.34
+[2026-12-06T01:19:05+08:00] Returning seg_loss_weight 0.72 and dec_loss_weight 0.28
+[2026-12-06T01:19:10+08:00] EPOCH hazelnut 15/50 loss=0.082851 sec=5.59
+[2026-12-06T01:19:10+08:00] Returning seg_loss_weight 0.7 and dec_loss_weight 0.3
+[2026-12-06T01:19:16+08:00] EPOCH hazelnut 16/50 loss=0.081266 sec=5.46
+[2026-12-06T01:19:16+08:00] Returning seg_loss_weight 0.6799999999999999 and dec_loss_weight 0.32
+[2026-12-06T01:19:21+08:00] EPOCH hazelnut 17/50 loss=0.073042 sec=5.52
+[2026-12-06T01:19:21+08:00] Returning seg_loss_weight 0.6599999999999999 and dec_loss_weight 0.34
+[2026-12-06T01:19:27+08:00] EPOCH hazelnut 18/50 loss=0.071626 sec=5.52
+[2026-12-06T01:19:27+08:00] Returning seg_loss_weight 0.64 and dec_loss_weight 0.36
+[2026-12-06T01:19:32+08:00] EPOCH hazelnut 19/50 loss=0.063920 sec=5.51
+[2026-12-06T01:19:32+08:00] Returning seg_loss_weight 0.62 and dec_loss_weight 0.38
+[2026-12-06T01:19:38+08:00] EPOCH hazelnut 20/50 loss=0.060855 sec=5.62
+[2026-12-06T01:19:38+08:00] Returning seg_loss_weight 0.6 and dec_loss_weight 0.4
+[2026-12-06T01:19:43+08:00] EPOCH hazelnut 21/50 loss=0.057662 sec=5.51
+[2026-12-06T01:19:43+08:00] Returning seg_loss_weight 0.5800000000000001 and dec_loss_weight 0.42
+[2026-12-06T01:19:49+08:00] EPOCH hazelnut 22/50 loss=0.055795 sec=5.37
+[2026-12-06T01:19:49+08:00] Returning seg_loss_weight 0.56 and dec_loss_weight 0.44
+[2026-12-06T01:19:54+08:00] EPOCH hazelnut 23/50 loss=0.053199 sec=5.45
+[2026-12-06T01:19:54+08:00] Returning seg_loss_weight 0.54 and dec_loss_weight 0.46
+[2026-12-06T01:20:00+08:00] EPOCH hazelnut 24/50 loss=0.050706 sec=5.52
+[2026-12-06T01:20:00+08:00] Returning seg_loss_weight 0.52 and dec_loss_weight 0.48
+[2026-12-06T01:20:05+08:00] EPOCH hazelnut 25/50 loss=0.049152 sec=5.58
+[2026-12-06T01:20:05+08:00] Returning seg_loss_weight 0.5 and dec_loss_weight 0.5
+[2026-12-06T01:20:11+08:00] EPOCH hazelnut 26/50 loss=0.047653 sec=5.53
+[2026-12-06T01:20:11+08:00] Returning seg_loss_weight 0.48 and dec_loss_weight 0.52
+[2026-12-06T01:20:16+08:00] EPOCH hazelnut 27/50 loss=0.056516 sec=5.40
+[2026-12-06T01:20:16+08:00] Returning seg_loss_weight 0.45999999999999996 and dec_loss_weight 0.54
+[2026-12-06T01:20:22+08:00] EPOCH hazelnut 28/50 loss=0.046012 sec=5.46
+[2026-12-06T01:20:22+08:00] Returning seg_loss_weight 0.43999999999999995 and dec_loss_weight 0.56
+[2026-12-06T01:20:27+08:00] EPOCH hazelnut 29/50 loss=0.042525 sec=5.52
+[2026-12-06T01:20:27+08:00] Returning seg_loss_weight 0.42000000000000004 and dec_loss_weight 0.58
+[2026-12-06T01:20:33+08:00] EPOCH hazelnut 30/50 loss=0.041047 sec=5.66
+[2026-12-06T01:20:33+08:00] Returning seg_loss_weight 0.4 and dec_loss_weight 0.6
+[2026-12-06T01:20:38+08:00] EPOCH hazelnut 31/50 loss=0.040703 sec=5.54
+[2026-12-06T01:20:38+08:00] Returning seg_loss_weight 0.38 and dec_loss_weight 0.62
+[2026-12-06T01:20:44+08:00] EPOCH hazelnut 32/50 loss=0.039428 sec=5.55
+[2026-12-06T01:20:44+08:00] Returning seg_loss_weight 0.36 and dec_loss_weight 0.64
+[2026-12-06T01:20:50+08:00] EPOCH hazelnut 33/50 loss=0.037429 sec=5.55
+[2026-12-06T01:20:50+08:00] Returning seg_loss_weight 0.33999999999999997 and dec_loss_weight 0.66
+[2026-12-06T01:20:55+08:00] EPOCH hazelnut 34/50 loss=0.036657 sec=5.56
+[2026-12-06T01:20:55+08:00] Returning seg_loss_weight 0.31999999999999995 and dec_loss_weight 0.68
+[2026-12-06T01:21:01+08:00] EPOCH hazelnut 35/50 loss=0.036123 sec=5.67
+[2026-12-06T01:21:01+08:00] Returning seg_loss_weight 0.30000000000000004 and dec_loss_weight 0.7
+[2026-12-06T01:21:06+08:00] EPOCH hazelnut 36/50 loss=0.034387 sec=5.55
+[2026-12-06T01:21:06+08:00] Returning seg_loss_weight 0.28 and dec_loss_weight 0.72
+[2026-12-06T01:21:12+08:00] EPOCH hazelnut 37/50 loss=0.034179 sec=5.55
+[2026-12-06T01:21:12+08:00] Returning seg_loss_weight 0.26 and dec_loss_weight 0.74
+[2026-12-06T01:21:17+08:00] EPOCH hazelnut 38/50 loss=0.033240 sec=5.55
+[2026-12-06T01:21:17+08:00] Returning seg_loss_weight 0.24 and dec_loss_weight 0.76
+[2026-12-06T01:21:23+08:00] EPOCH hazelnut 39/50 loss=0.032205 sec=5.56
+[2026-12-06T01:21:23+08:00] Returning seg_loss_weight 0.21999999999999997 and dec_loss_weight 0.78
+[2026-12-06T01:21:29+08:00] EPOCH hazelnut 40/50 loss=0.031460 sec=5.67
+[2026-12-06T01:21:29+08:00] Returning seg_loss_weight 0.19999999999999996 and dec_loss_weight 0.8
+[2026-12-06T01:21:34+08:00] EPOCH hazelnut 41/50 loss=0.030586 sec=5.57
+[2026-12-06T01:21:34+08:00] Returning seg_loss_weight 0.18000000000000005 and dec_loss_weight 0.82
+[2026-12-06T01:21:40+08:00] EPOCH hazelnut 42/50 loss=0.030157 sec=5.57
+[2026-12-06T01:21:40+08:00] Returning seg_loss_weight 0.16000000000000003 and dec_loss_weight 0.84
+[2026-12-06T01:21:45+08:00] EPOCH hazelnut 43/50 loss=0.028957 sec=5.55
+[2026-12-06T01:21:45+08:00] Returning seg_loss_weight 0.14 and dec_loss_weight 0.86
+[2026-12-06T01:21:51+08:00] EPOCH hazelnut 44/50 loss=0.028338 sec=5.58
+[2026-12-06T01:21:51+08:00] Returning seg_loss_weight 0.12 and dec_loss_weight 0.88
+[2026-12-06T01:21:57+08:00] EPOCH hazelnut 45/50 loss=0.027635 sec=5.67
+[2026-12-06T01:21:57+08:00] Returning seg_loss_weight 0.09999999999999998 and dec_loss_weight 0.9
+[2026-12-06T01:22:02+08:00] EPOCH hazelnut 46/50 loss=0.027054 sec=5.58
+[2026-12-06T01:22:02+08:00] Returning seg_loss_weight 0.07999999999999996 and dec_loss_weight 0.92
+[2026-12-06T01:22:08+08:00] EPOCH hazelnut 47/50 loss=0.026427 sec=5.59
+[2026-12-06T01:22:08+08:00] Returning seg_loss_weight 0.06000000000000005 and dec_loss_weight 0.94
+[2026-12-06T01:22:13+08:00] EPOCH hazelnut 48/50 loss=0.026240 sec=5.54
+[2026-12-06T01:22:13+08:00] Returning seg_loss_weight 0.040000000000000036 and dec_loss_weight 0.96
+[2026-12-06T01:22:19+08:00] EPOCH hazelnut 49/50 loss=0.026259 sec=5.42
+[2026-12-06T01:22:19+08:00] Returning seg_loss_weight 0.020000000000000018 and dec_loss_weight 0.98
+[2026-12-06T01:22:24+08:00] EPOCH hazelnut 50/50 loss=0.026455 sec=5.62
+[2026-12-06T01:24:39+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T01:24:39+08:00] START baseline_segdecnet hazelnut mask_sha=33e5e5d1a23aa774fcb0c2ba77a1c3f8dec2c58047e331c9fff3c3472e51637e
+[2026-12-06T01:24:39+08:00] RESUME baseline_segdecnet hazelnut after 50/50 epochs
+[2026-12-06T01:25:11+08:00] DONE baseline_segdecnet hazelnut params=15638813 Rec@1%FPR=0.4703 CalibRec=0.5516 CalibFPR=0.0168 P-AUROC=0.8406 AUPRO=0.6675

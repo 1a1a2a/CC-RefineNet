@@ -1,0 +1,103 @@
+[2026-12-06T02:35:57+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T02:35:57+08:00] START baseline_segdecnet transistor mask_sha=16f984f42784fca4eb946eb2924d8c93952911933db0171c0b9854f95f1812fd
+[2026-12-06T02:35:57+08:00] Returning seg_loss_weight 1.0 and dec_loss_weight 0.0
+[2026-12-06T02:36:01+08:00] EPOCH transistor 1/50 loss=0.687516 sec=4.51
+[2026-12-06T02:36:01+08:00] Returning seg_loss_weight 0.98 and dec_loss_weight 0.02
+[2026-12-06T02:36:03+08:00] EPOCH transistor 2/50 loss=0.596987 sec=2.04
+[2026-12-06T02:36:03+08:00] Returning seg_loss_weight 0.96 and dec_loss_weight 0.04
+[2026-12-06T02:36:05+08:00] EPOCH transistor 3/50 loss=0.528987 sec=2.03
+[2026-12-06T02:36:05+08:00] Returning seg_loss_weight 0.94 and dec_loss_weight 0.06
+[2026-12-06T02:36:07+08:00] EPOCH transistor 4/50 loss=0.474286 sec=2.21
+[2026-12-06T02:36:07+08:00] Returning seg_loss_weight 0.92 and dec_loss_weight 0.08
+[2026-12-06T02:36:10+08:00] EPOCH transistor 5/50 loss=0.435671 sec=2.12
+[2026-12-06T02:36:10+08:00] Returning seg_loss_weight 0.9 and dec_loss_weight 0.1
+[2026-12-06T02:36:12+08:00] EPOCH transistor 6/50 loss=0.400695 sec=2.05
+[2026-12-06T02:36:12+08:00] Returning seg_loss_weight 0.88 and dec_loss_weight 0.12
+[2026-12-06T02:36:14+08:00] EPOCH transistor 7/50 loss=0.373447 sec=2.04
+[2026-12-06T02:36:14+08:00] Returning seg_loss_weight 0.86 and dec_loss_weight 0.14
+[2026-12-06T02:36:16+08:00] EPOCH transistor 8/50 loss=0.347669 sec=2.04
+[2026-12-06T02:36:16+08:00] Returning seg_loss_weight 0.84 and dec_loss_weight 0.16
+[2026-12-06T02:36:18+08:00] EPOCH transistor 9/50 loss=0.323976 sec=2.03
+[2026-12-06T02:36:18+08:00] Returning seg_loss_weight 0.8200000000000001 and dec_loss_weight 0.18
+[2026-12-06T02:36:20+08:00] EPOCH transistor 10/50 loss=0.303406 sec=2.10
+[2026-12-06T02:36:20+08:00] Returning seg_loss_weight 0.8 and dec_loss_weight 0.2
+[2026-12-06T02:36:22+08:00] EPOCH transistor 11/50 loss=0.281461 sec=2.03
+[2026-12-06T02:36:22+08:00] Returning seg_loss_weight 0.78 and dec_loss_weight 0.22
+[2026-12-06T02:36:24+08:00] EPOCH transistor 12/50 loss=0.259961 sec=2.04
+[2026-12-06T02:36:24+08:00] Returning seg_loss_weight 0.76 and dec_loss_weight 0.24
+[2026-12-06T02:36:26+08:00] EPOCH transistor 13/50 loss=0.239513 sec=2.06
+[2026-12-06T02:36:26+08:00] Returning seg_loss_weight 0.74 and dec_loss_weight 0.26
+[2026-12-06T02:36:28+08:00] EPOCH transistor 14/50 loss=0.231347 sec=2.06
+[2026-12-06T02:36:28+08:00] Returning seg_loss_weight 0.72 and dec_loss_weight 0.28
+[2026-12-06T02:36:30+08:00] EPOCH transistor 15/50 loss=0.209131 sec=2.15
+[2026-12-06T02:36:30+08:00] Returning seg_loss_weight 0.7 and dec_loss_weight 0.3
+[2026-12-06T02:36:32+08:00] EPOCH transistor 16/50 loss=0.190509 sec=2.04
+[2026-12-06T02:36:32+08:00] Returning seg_loss_weight 0.6799999999999999 and dec_loss_weight 0.32
+[2026-12-06T02:36:34+08:00] EPOCH transistor 17/50 loss=0.169625 sec=2.05
+[2026-12-06T02:36:34+08:00] Returning seg_loss_weight 0.6599999999999999 and dec_loss_weight 0.34
+[2026-12-06T02:36:36+08:00] EPOCH transistor 18/50 loss=0.148096 sec=2.05
+[2026-12-06T02:36:36+08:00] Returning seg_loss_weight 0.64 and dec_loss_weight 0.36
+[2026-12-06T02:36:38+08:00] EPOCH transistor 19/50 loss=0.133648 sec=2.05
+[2026-12-06T02:36:38+08:00] Returning seg_loss_weight 0.62 and dec_loss_weight 0.38
+[2026-12-06T02:36:40+08:00] EPOCH transistor 20/50 loss=0.127182 sec=2.12
+[2026-12-06T02:36:40+08:00] Returning seg_loss_weight 0.6 and dec_loss_weight 0.4
+[2026-12-06T02:36:43+08:00] EPOCH transistor 21/50 loss=0.120908 sec=2.14
+[2026-12-06T02:36:43+08:00] Returning seg_loss_weight 0.5800000000000001 and dec_loss_weight 0.42
+[2026-12-06T02:36:45+08:00] EPOCH transistor 22/50 loss=0.114483 sec=2.05
+[2026-12-06T02:36:45+08:00] Returning seg_loss_weight 0.56 and dec_loss_weight 0.44
+[2026-12-06T02:36:47+08:00] EPOCH transistor 23/50 loss=0.101108 sec=2.03
+[2026-12-06T02:36:47+08:00] Returning seg_loss_weight 0.54 and dec_loss_weight 0.46
+[2026-12-06T02:36:49+08:00] EPOCH transistor 24/50 loss=0.132205 sec=1.93
+[2026-12-06T02:36:49+08:00] Returning seg_loss_weight 0.52 and dec_loss_weight 0.48
+[2026-12-06T02:36:51+08:00] EPOCH transistor 25/50 loss=0.093891 sec=2.17
+[2026-12-06T02:36:51+08:00] Returning seg_loss_weight 0.5 and dec_loss_weight 0.5
+[2026-12-06T02:36:53+08:00] EPOCH transistor 26/50 loss=0.082779 sec=2.05
+[2026-12-06T02:36:53+08:00] Returning seg_loss_weight 0.48 and dec_loss_weight 0.52
+[2026-12-06T02:36:55+08:00] EPOCH transistor 27/50 loss=0.078499 sec=2.05
+[2026-12-06T02:36:55+08:00] Returning seg_loss_weight 0.45999999999999996 and dec_loss_weight 0.54
+[2026-12-06T02:36:57+08:00] EPOCH transistor 28/50 loss=0.070817 sec=2.08
+[2026-12-06T02:36:57+08:00] Returning seg_loss_weight 0.43999999999999995 and dec_loss_weight 0.56
+[2026-12-06T02:36:59+08:00] EPOCH transistor 29/50 loss=0.068385 sec=2.05
+[2026-12-06T02:36:59+08:00] Returning seg_loss_weight 0.42000000000000004 and dec_loss_weight 0.58
+[2026-12-06T02:37:01+08:00] EPOCH transistor 30/50 loss=0.063046 sec=2.16
+[2026-12-06T02:37:01+08:00] Returning seg_loss_weight 0.4 and dec_loss_weight 0.6
+[2026-12-06T02:37:03+08:00] EPOCH transistor 31/50 loss=0.058757 sec=2.05
+[2026-12-06T02:37:03+08:00] Returning seg_loss_weight 0.38 and dec_loss_weight 0.62
+[2026-12-06T02:37:05+08:00] EPOCH transistor 32/50 loss=0.056075 sec=2.05
+[2026-12-06T02:37:05+08:00] Returning seg_loss_weight 0.36 and dec_loss_weight 0.64
+[2026-12-06T02:37:07+08:00] EPOCH transistor 33/50 loss=0.050819 sec=2.05
+[2026-12-06T02:37:07+08:00] Returning seg_loss_weight 0.33999999999999997 and dec_loss_weight 0.66
+[2026-12-06T02:37:09+08:00] EPOCH transistor 34/50 loss=0.048006 sec=2.06
+[2026-12-06T02:37:09+08:00] Returning seg_loss_weight 0.31999999999999995 and dec_loss_weight 0.68
+[2026-12-06T02:37:12+08:00] EPOCH transistor 35/50 loss=0.044629 sec=2.18
+[2026-12-06T02:37:12+08:00] Returning seg_loss_weight 0.30000000000000004 and dec_loss_weight 0.7
+[2026-12-06T02:37:14+08:00] EPOCH transistor 36/50 loss=0.041603 sec=2.04
+[2026-12-06T02:37:14+08:00] Returning seg_loss_weight 0.28 and dec_loss_weight 0.72
+[2026-12-06T02:37:16+08:00] EPOCH transistor 37/50 loss=0.038191 sec=2.07
+[2026-12-06T02:37:16+08:00] Returning seg_loss_weight 0.26 and dec_loss_weight 0.74
+[2026-12-06T02:37:18+08:00] EPOCH transistor 38/50 loss=0.035430 sec=2.07
+[2026-12-06T02:37:18+08:00] Returning seg_loss_weight 0.24 and dec_loss_weight 0.76
+[2026-12-06T02:37:20+08:00] EPOCH transistor 39/50 loss=0.032517 sec=2.07
+[2026-12-06T02:37:20+08:00] Returning seg_loss_weight 0.21999999999999997 and dec_loss_weight 0.78
+[2026-12-06T02:37:22+08:00] EPOCH transistor 40/50 loss=0.030126 sec=2.15
+[2026-12-06T02:37:22+08:00] Returning seg_loss_weight 0.19999999999999996 and dec_loss_weight 0.8
+[2026-12-06T02:37:24+08:00] EPOCH transistor 41/50 loss=0.026804 sec=2.07
+[2026-12-06T02:37:24+08:00] Returning seg_loss_weight 0.18000000000000005 and dec_loss_weight 0.82
+[2026-12-06T02:37:26+08:00] EPOCH transistor 42/50 loss=0.024128 sec=2.06
+[2026-12-06T02:37:26+08:00] Returning seg_loss_weight 0.16000000000000003 and dec_loss_weight 0.84
+[2026-12-06T02:37:28+08:00] EPOCH transistor 43/50 loss=0.021253 sec=2.06
+[2026-12-06T02:37:28+08:00] Returning seg_loss_weight 0.14 and dec_loss_weight 0.86
+[2026-12-06T02:37:30+08:00] EPOCH transistor 44/50 loss=0.019269 sec=2.06
+[2026-12-06T02:37:30+08:00] Returning seg_loss_weight 0.12 and dec_loss_weight 0.88
+[2026-12-06T02:37:32+08:00] EPOCH transistor 45/50 loss=0.016827 sec=2.15
+[2026-12-06T02:37:32+08:00] Returning seg_loss_weight 0.09999999999999998 and dec_loss_weight 0.9
+[2026-12-06T02:37:34+08:00] EPOCH transistor 46/50 loss=0.014301 sec=2.06
+[2026-12-06T02:37:34+08:00] Returning seg_loss_weight 0.07999999999999996 and dec_loss_weight 0.92
+[2026-12-06T02:37:36+08:00] EPOCH transistor 47/50 loss=0.011827 sec=2.05
+[2026-12-06T02:37:36+08:00] Returning seg_loss_weight 0.06000000000000005 and dec_loss_weight 0.94
+[2026-12-06T02:37:38+08:00] EPOCH transistor 48/50 loss=0.009327 sec=2.06
+[2026-12-06T02:37:38+08:00] Returning seg_loss_weight 0.040000000000000036 and dec_loss_weight 0.96
+[2026-12-06T02:37:41+08:00] EPOCH transistor 49/50 loss=0.007020 sec=2.05
+[2026-12-06T02:37:41+08:00] Returning seg_loss_weight 0.020000000000000018 and dec_loss_weight 0.98
+[2026-12-06T02:37:43+08:00] EPOCH transistor 50/50 loss=0.004540 sec=2.16
+[2026-12-06T02:38:24+08:00] DONE baseline_segdecnet transistor params=15638813 Rec@1%FPR=0.1107 CalibRec=0.1287 CalibFPR=0.0131 P-AUROC=0.6250 AUPRO=0.3739

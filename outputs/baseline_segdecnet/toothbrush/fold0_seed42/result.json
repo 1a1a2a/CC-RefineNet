@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "toothbrush",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "1ea4d5039694d71b57587bc09abb8dd199e512bfed77c396f543d9cddf659218",
+  "noisy_mask_sha256": "612caf1307670075767d52c56711cf1cccfe523d31487f34d49ae196d2944a86",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.6188324679119743,
+    "tau_1pct": 0.23209205269813538,
+    "actual_fpr": 0.009999930017900055,
+    "p_auroc": 0.8929931234105408,
+    "aupro": 0.5661512985784638,
+    "calib_tau_1pct": 0.22598345577716827,
+    "calib_actual_fpr": 0.009999850926491853,
+    "test_fpr_at_calib_tau": 0.011050173581211069,
+    "test_recall_at_calib_tau": 0.6304088834940544
+  }
+}

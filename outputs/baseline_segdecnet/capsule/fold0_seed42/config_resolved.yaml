@@ -1,0 +1,63 @@
+experiment_name: baseline_segdecnet
+category: capsule
+data:
+  category: capsule
+  folds:
+  - 0
+  seeds:
+  - 42
+  image_size: 518
+  normal_seed: 42
+  bank_fraction: 0.75
+data_root: /home/share/projects/ASCL/data/mvtec_anomaly_detection
+noise:
+  selected_image_fraction: 0.3
+  erased_area_fraction: 0.3
+  seed_base: 42
+metrics:
+  fpr: 0.01
+  aupro_fpr_limit: 0.3
+  aupro_thresholds: 512
+baseline:
+  upstream: vicoslab/mixed-segdec-net-comind2021
+  revision: 21583eb22e719a70fee388ce45f0f7f27f529926
+  preset: ksdd2-fully-supervised
+  backbone: SegDecNet CNN
+  input_size:
+  - 640
+  - 232
+  epochs: 50
+  optimizer: SGD
+  device: cuda:0
+  upstream_config:
+    GPU: null
+    DATASET: KSDD2
+    DATASET_PATH: null
+    EPOCHS: 50
+    LEARNING_RATE: 0.01
+    DELTA_CLS_LOSS: 1
+    BATCH_SIZE: 1
+    WEIGHTED_SEG_LOSS: true
+    WEIGHTED_SEG_LOSS_P: 2
+    WEIGHTED_SEG_LOSS_MAX: 3
+    DYN_BALANCED_LOSS: true
+    GRADIENT_ADJUSTMENT: true
+    FREQUENCY_SAMPLING: true
+    FOLD: null
+    TRAIN_NUM: null
+    NUM_SEGMENTED: 66
+    RESULTS_PATH: ./RESULTS
+    VALIDATE: false
+    VALIDATE_ON_TEST: false
+    VALIDATION_N_EPOCHS: 5
+    USE_BEST_MODEL: false
+    ON_DEMAND_READ: false
+    REPRODUCIBLE_RUN: false
+    MEMORY_FIT: 1
+    INPUT_WIDTH: 232
+    INPUT_HEIGHT: 640
+    INPUT_CHANNELS: 3
+    SAVE_IMAGES: false
+    DILATE: 15
+noisy_mask_sha256: 66f1100d4b2d03ca509513c19353c65f08e8826c28e5aa21f3f70bb8eeca7124
+config_sha256: bc3e5d7a5e88b61085050427110e131eba58311fcc53825ffc84860377046061

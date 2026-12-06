@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "tile",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "88803477392bda7890a2525f0aa91487291d271d46816b05fa15789433b80b9f",
+  "noisy_mask_sha256": "0319d1abde1cd37d23746ed7dcf212d070dd777cd52c1aae67e07636f4a6e502",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.6775814305477557,
+    "tau_1pct": 1.4029420614242554,
+    "actual_fpr": 0.009999956472513118,
+    "p_auroc": 0.971391688495641,
+    "aupro": 0.9325753900508582,
+    "calib_tau_1pct": 1.1697179079055786,
+    "calib_actual_fpr": 0.009999955539480026,
+    "test_fpr_at_calib_tau": 0.02943739755926872,
+    "test_recall_at_calib_tau": 0.8228697248209076
+  }
+}

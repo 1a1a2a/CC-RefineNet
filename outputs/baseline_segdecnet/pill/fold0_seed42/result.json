@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "pill",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "1e5cbc812e1aff7a578a988c286b16b52742e90c5e99b81f6938bc9aa378709e",
+  "noisy_mask_sha256": "b577b25e15cddc217c5c5b0c701275e3dda748709d705be4b965911cd2ef1531",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.24501714142248168,
+    "tau_1pct": 0.1400909274816513,
+    "actual_fpr": 0.009999952520682042,
+    "p_auroc": 0.7647091314741427,
+    "aupro": 0.9095666404971808,
+    "calib_tau_1pct": 0.06933940201997757,
+    "calib_actual_fpr": 0.009999995550044534,
+    "test_fpr_at_calib_tau": 0.022441857281817128,
+    "test_recall_at_calib_tau": 0.3638967518816667
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "metal_nut",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "9ecad9d36cd3ff70b1aa5bed7b742ea56aa94f64f3503d7add496c5f5d62b031",
+  "noisy_mask_sha256": "8dcf5f691494f025cbcda506d25dd5b178d070d8df2d39220d1b476e2690b1ef",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.8241983403339822,
+    "tau_1pct": 0.2975875437259674,
+    "actual_fpr": 0.009999940679337026,
+    "p_auroc": 0.9801518122524907,
+    "aupro": 0.8853249345510236,
+    "calib_tau_1pct": 0.18354837596416473,
+    "calib_actual_fpr": 0.009999986447862895,
+    "test_fpr_at_calib_tau": 0.022089411630409183,
+    "test_recall_at_calib_tau": 0.9109063766885711
+  }
+}

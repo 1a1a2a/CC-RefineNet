@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "cable",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "b49fbb75fdfa41e96455840216a96f2b1a0924e6507fa392994c760b85ed3ad0",
+  "noisy_mask_sha256": "9e5ac8219c4c2f829a4ac1ed2fd21adaa5260ebc42042724960e78c796f13003",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.7087366341650733,
+    "tau_1pct": 1.5218156576156616,
+    "actual_fpr": 0.00999999795360453,
+    "p_auroc": 0.9777342303597111,
+    "aupro": 0.9132095735748318,
+    "calib_tau_1pct": 1.4992865324020386,
+    "calib_actual_fpr": 0.009999970717703756,
+    "test_fpr_at_calib_tau": 0.013316713873599473,
+    "test_recall_at_calib_tau": 0.7379445216406773
+  }
+}

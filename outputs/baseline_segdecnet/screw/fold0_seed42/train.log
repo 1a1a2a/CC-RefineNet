@@ -1,0 +1,103 @@
+[2026-12-06T01:25:26+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T01:25:26+08:00] START baseline_segdecnet screw mask_sha=347155cde7d64f5c9db50ee40c5f31f531dd89e0d987a4df4cfd795cd1fb6e1c
+[2026-12-06T01:25:26+08:00] Returning seg_loss_weight 1.0 and dec_loss_weight 0.0
+[2026-12-06T01:25:37+08:00] EPOCH screw 1/50 loss=0.541697 sec=11.48
+[2026-12-06T01:25:37+08:00] Returning seg_loss_weight 0.98 and dec_loss_weight 0.02
+[2026-12-06T01:25:46+08:00] EPOCH screw 2/50 loss=0.331127 sec=9.07
+[2026-12-06T01:25:46+08:00] Returning seg_loss_weight 0.96 and dec_loss_weight 0.04
+[2026-12-06T01:25:55+08:00] EPOCH screw 3/50 loss=0.242970 sec=9.09
+[2026-12-06T01:25:55+08:00] Returning seg_loss_weight 0.94 and dec_loss_weight 0.06
+[2026-12-06T01:26:05+08:00] EPOCH screw 4/50 loss=0.201156 sec=9.12
+[2026-12-06T01:26:05+08:00] Returning seg_loss_weight 0.92 and dec_loss_weight 0.08
+[2026-12-06T01:26:14+08:00] EPOCH screw 5/50 loss=0.180802 sec=9.23
+[2026-12-06T01:26:14+08:00] Returning seg_loss_weight 0.9 and dec_loss_weight 0.1
+[2026-12-06T01:26:23+08:00] EPOCH screw 6/50 loss=0.171687 sec=9.13
+[2026-12-06T01:26:23+08:00] Returning seg_loss_weight 0.88 and dec_loss_weight 0.12
+[2026-12-06T01:26:32+08:00] EPOCH screw 7/50 loss=0.166895 sec=9.19
+[2026-12-06T01:26:32+08:00] Returning seg_loss_weight 0.86 and dec_loss_weight 0.14
+[2026-12-06T01:26:41+08:00] EPOCH screw 8/50 loss=0.167951 sec=9.06
+[2026-12-06T01:26:41+08:00] Returning seg_loss_weight 0.84 and dec_loss_weight 0.16
+[2026-12-06T01:26:50+08:00] EPOCH screw 9/50 loss=0.164972 sec=9.22
+[2026-12-06T01:26:50+08:00] Returning seg_loss_weight 0.8200000000000001 and dec_loss_weight 0.18
+[2026-12-06T01:27:00+08:00] EPOCH screw 10/50 loss=0.171120 sec=9.21
+[2026-12-06T01:27:00+08:00] Returning seg_loss_weight 0.8 and dec_loss_weight 0.2
+[2026-12-06T01:27:09+08:00] EPOCH screw 11/50 loss=0.170924 sec=9.08
+[2026-12-06T01:27:09+08:00] Returning seg_loss_weight 0.78 and dec_loss_weight 0.22
+[2026-12-06T01:27:18+08:00] EPOCH screw 12/50 loss=0.170031 sec=9.12
+[2026-12-06T01:27:18+08:00] Returning seg_loss_weight 0.76 and dec_loss_weight 0.24
+[2026-12-06T01:27:27+08:00] EPOCH screw 13/50 loss=0.172610 sec=9.12
+[2026-12-06T01:27:27+08:00] Returning seg_loss_weight 0.74 and dec_loss_weight 0.26
+[2026-12-06T01:27:36+08:00] EPOCH screw 14/50 loss=0.167150 sec=9.15
+[2026-12-06T01:27:36+08:00] Returning seg_loss_weight 0.72 and dec_loss_weight 0.28
+[2026-12-06T01:27:45+08:00] EPOCH screw 15/50 loss=0.165941 sec=9.25
+[2026-12-06T01:27:45+08:00] Returning seg_loss_weight 0.7 and dec_loss_weight 0.3
+[2026-12-06T01:27:55+08:00] EPOCH screw 16/50 loss=0.161650 sec=9.23
+[2026-12-06T01:27:55+08:00] Returning seg_loss_weight 0.6799999999999999 and dec_loss_weight 0.32
+[2026-12-06T01:28:04+08:00] EPOCH screw 17/50 loss=0.165201 sec=9.10
+[2026-12-06T01:28:04+08:00] Returning seg_loss_weight 0.6599999999999999 and dec_loss_weight 0.34
+[2026-12-06T01:28:13+08:00] EPOCH screw 18/50 loss=0.159563 sec=9.27
+[2026-12-06T01:28:13+08:00] Returning seg_loss_weight 0.64 and dec_loss_weight 0.36
+[2026-12-06T01:28:22+08:00] EPOCH screw 19/50 loss=0.134925 sec=9.25
+[2026-12-06T01:28:22+08:00] Returning seg_loss_weight 0.62 and dec_loss_weight 0.38
+[2026-12-06T01:28:31+08:00] EPOCH screw 20/50 loss=0.155354 sec=9.22
+[2026-12-06T01:28:31+08:00] Returning seg_loss_weight 0.6 and dec_loss_weight 0.4
+[2026-12-06T01:28:41+08:00] EPOCH screw 21/50 loss=0.134977 sec=9.12
+[2026-12-06T01:28:41+08:00] Returning seg_loss_weight 0.5800000000000001 and dec_loss_weight 0.42
+[2026-12-06T01:28:50+08:00] EPOCH screw 22/50 loss=0.124188 sec=9.24
+[2026-12-06T01:28:50+08:00] Returning seg_loss_weight 0.56 and dec_loss_weight 0.44
+[2026-12-06T01:28:59+08:00] EPOCH screw 23/50 loss=0.131483 sec=9.06
+[2026-12-06T01:28:59+08:00] Returning seg_loss_weight 0.54 and dec_loss_weight 0.46
+[2026-12-06T01:29:08+08:00] EPOCH screw 24/50 loss=0.133721 sec=9.15
+[2026-12-06T01:29:08+08:00] Returning seg_loss_weight 0.52 and dec_loss_weight 0.48
+[2026-12-06T01:29:18+08:00] EPOCH screw 25/50 loss=0.113073 sec=9.69
+[2026-12-06T01:29:18+08:00] Returning seg_loss_weight 0.5 and dec_loss_weight 0.5
+[2026-12-06T01:29:27+08:00] EPOCH screw 26/50 loss=0.112698 sec=9.25
+[2026-12-06T01:29:27+08:00] Returning seg_loss_weight 0.48 and dec_loss_weight 0.52
+[2026-12-06T01:29:36+08:00] EPOCH screw 27/50 loss=0.083358 sec=9.19
+[2026-12-06T01:29:36+08:00] Returning seg_loss_weight 0.45999999999999996 and dec_loss_weight 0.54
+[2026-12-06T01:29:45+08:00] EPOCH screw 28/50 loss=0.082849 sec=9.17
+[2026-12-06T01:29:45+08:00] Returning seg_loss_weight 0.43999999999999995 and dec_loss_weight 0.56
+[2026-12-06T01:29:54+08:00] EPOCH screw 29/50 loss=0.103576 sec=9.08
+[2026-12-06T01:29:54+08:00] Returning seg_loss_weight 0.42000000000000004 and dec_loss_weight 0.58
+[2026-12-06T01:30:04+08:00] EPOCH screw 30/50 loss=0.093990 sec=9.54
+[2026-12-06T01:30:04+08:00] Returning seg_loss_weight 0.4 and dec_loss_weight 0.6
+[2026-12-06T01:30:13+08:00] EPOCH screw 31/50 loss=0.078701 sec=9.24
+[2026-12-06T01:30:13+08:00] Returning seg_loss_weight 0.38 and dec_loss_weight 0.62
+[2026-12-06T01:30:23+08:00] EPOCH screw 32/50 loss=0.073410 sec=9.41
+[2026-12-06T01:30:23+08:00] Returning seg_loss_weight 0.36 and dec_loss_weight 0.64
+[2026-12-06T01:30:32+08:00] EPOCH screw 33/50 loss=0.071554 sec=9.30
+[2026-12-06T01:30:32+08:00] Returning seg_loss_weight 0.33999999999999997 and dec_loss_weight 0.66
+[2026-12-06T01:30:41+08:00] EPOCH screw 34/50 loss=0.074070 sec=9.07
+[2026-12-06T01:30:41+08:00] Returning seg_loss_weight 0.31999999999999995 and dec_loss_weight 0.68
+[2026-12-06T01:30:50+08:00] EPOCH screw 35/50 loss=0.069795 sec=9.47
+[2026-12-06T01:30:50+08:00] Returning seg_loss_weight 0.30000000000000004 and dec_loss_weight 0.7
+[2026-12-06T01:31:00+08:00] EPOCH screw 36/50 loss=0.067507 sec=9.23
+[2026-12-06T01:31:00+08:00] Returning seg_loss_weight 0.28 and dec_loss_weight 0.72
+[2026-12-06T01:31:09+08:00] EPOCH screw 37/50 loss=0.075572 sec=9.05
+[2026-12-06T01:31:09+08:00] Returning seg_loss_weight 0.26 and dec_loss_weight 0.74
+[2026-12-06T01:31:18+08:00] EPOCH screw 38/50 loss=0.073413 sec=9.13
+[2026-12-06T01:31:18+08:00] Returning seg_loss_weight 0.24 and dec_loss_weight 0.76
+[2026-12-06T01:31:27+08:00] EPOCH screw 39/50 loss=0.073082 sec=9.16
+[2026-12-06T01:31:27+08:00] Returning seg_loss_weight 0.21999999999999997 and dec_loss_weight 0.78
+[2026-12-06T01:31:36+08:00] EPOCH screw 40/50 loss=0.133503 sec=9.28
+[2026-12-06T01:31:36+08:00] Returning seg_loss_weight 0.19999999999999996 and dec_loss_weight 0.8
+[2026-12-06T01:31:45+08:00] EPOCH screw 41/50 loss=0.097349 sec=9.10
+[2026-12-06T01:31:45+08:00] Returning seg_loss_weight 0.18000000000000005 and dec_loss_weight 0.82
+[2026-12-06T01:31:54+08:00] EPOCH screw 42/50 loss=0.075785 sec=9.14
+[2026-12-06T01:31:54+08:00] Returning seg_loss_weight 0.16000000000000003 and dec_loss_weight 0.84
+[2026-12-06T01:32:04+08:00] EPOCH screw 43/50 loss=0.083522 sec=9.12
+[2026-12-06T01:32:04+08:00] Returning seg_loss_weight 0.14 and dec_loss_weight 0.86
+[2026-12-06T01:32:13+08:00] EPOCH screw 44/50 loss=0.081003 sec=9.15
+[2026-12-06T01:32:13+08:00] Returning seg_loss_weight 0.12 and dec_loss_weight 0.88
+[2026-12-06T01:32:22+08:00] EPOCH screw 45/50 loss=0.078362 sec=9.40
+[2026-12-06T01:32:22+08:00] Returning seg_loss_weight 0.09999999999999998 and dec_loss_weight 0.9
+[2026-12-06T01:32:31+08:00] EPOCH screw 46/50 loss=0.087678 sec=9.16
+[2026-12-06T01:32:31+08:00] Returning seg_loss_weight 0.07999999999999996 and dec_loss_weight 0.92
+[2026-12-06T01:32:40+08:00] EPOCH screw 47/50 loss=0.097674 sec=9.13
+[2026-12-06T01:32:40+08:00] Returning seg_loss_weight 0.06000000000000005 and dec_loss_weight 0.94
+[2026-12-06T01:32:50+08:00] EPOCH screw 48/50 loss=0.097753 sec=9.15
+[2026-12-06T01:32:50+08:00] Returning seg_loss_weight 0.040000000000000036 and dec_loss_weight 0.96
+[2026-12-06T01:32:59+08:00] EPOCH screw 49/50 loss=0.083186 sec=9.12
+[2026-12-06T01:32:59+08:00] Returning seg_loss_weight 0.020000000000000018 and dec_loss_weight 0.98
+[2026-12-06T01:33:08+08:00] EPOCH screw 50/50 loss=0.085333 sec=9.30
+[2026-12-06T01:33:43+08:00] DONE baseline_segdecnet screw params=15638813 Rec@1%FPR=0.5392 CalibRec=0.5616 CalibFPR=0.0115 P-AUROC=0.9398 AUPRO=0.8731

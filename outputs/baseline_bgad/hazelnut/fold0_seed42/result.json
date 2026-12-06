@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "hazelnut",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "0806eef662fd24af8d5430bf35ebfb64b3003700bda244a939d8c02fa703e8bd",
+  "noisy_mask_sha256": "33e5e5d1a23aa774fcb0c2ba77a1c3f8dec2c58047e331c9fff3c3472e51637e",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.7166318465813903,
+    "tau_1pct": 1.9882150888442993,
+    "actual_fpr": 0.009999936662493429,
+    "p_auroc": 0.9873105920171142,
+    "aupro": 0.9210196062014253,
+    "calib_tau_1pct": 1.9255062341690063,
+    "calib_actual_fpr": 0.009999980224942797,
+    "test_fpr_at_calib_tau": 0.01755300029768628,
+    "test_recall_at_calib_tau": 0.7906261702505075
+  }
+}

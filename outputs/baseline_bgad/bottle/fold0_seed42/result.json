@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "bottle",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "1fa41cb0117d9e749449bf19a5b0860a16b60592d47e631cfb5fb5d46fec4b26",
+  "noisy_mask_sha256": "7a650aebf91f19e59c2fa7ca6e681044ec4d371a5d7305c402dcfae21c78081f",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9617947260050896,
+    "tau_1pct": 2.3820369243621826,
+    "actual_fpr": 0.009999950398860797,
+    "p_auroc": 0.9974504884664726,
+    "aupro": 0.9861440476346894,
+    "calib_tau_1pct": 2.257591962814331,
+    "calib_actual_fpr": 0.009999965598421198,
+    "test_fpr_at_calib_tau": 0.03440127592166808,
+    "test_recall_at_calib_tau": 0.9998785556960139
+  }
+}

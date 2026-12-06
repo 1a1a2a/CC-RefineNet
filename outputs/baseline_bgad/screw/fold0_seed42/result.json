@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "screw",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "4ad1549e3567287c16fee8420f781e24cb02cbae18ae44dd472d8bc6c58b2fcb",
+  "noisy_mask_sha256": "347155cde7d64f5c9db50ee40c5f31f531dd89e0d987a4df4cfd795cd1fb6e1c",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9996855910887531,
+    "tau_1pct": 1.9202747344970703,
+    "actual_fpr": 0.00999998869233657,
+    "p_auroc": 0.9995956811238678,
+    "aupro": 0.9982344877926879,
+    "calib_tau_1pct": 1.9027535915374756,
+    "calib_actual_fpr": 0.009999990682905741,
+    "test_fpr_at_calib_tau": 0.013825766998810433,
+    "test_recall_at_calib_tau": 1.0
+  }
+}

@@ -1,0 +1,103 @@
+[2026-12-06T01:42:15+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T01:42:15+08:00] START baseline_segdecnet carpet mask_sha=7f67873066936336b14f4eb2fcc8486a55289a9397a99e2429d34492614e798c
+[2026-12-06T01:42:15+08:00] Returning seg_loss_weight 1.0 and dec_loss_weight 0.0
+[2026-12-06T01:42:23+08:00] EPOCH carpet 1/50 loss=0.616219 sec=7.83
+[2026-12-06T01:42:23+08:00] Returning seg_loss_weight 0.98 and dec_loss_weight 0.02
+[2026-12-06T01:42:29+08:00] EPOCH carpet 2/50 loss=0.440552 sec=5.41
+[2026-12-06T01:42:29+08:00] Returning seg_loss_weight 0.96 and dec_loss_weight 0.04
+[2026-12-06T01:42:35+08:00] EPOCH carpet 3/50 loss=0.348684 sec=6.35
+[2026-12-06T01:42:35+08:00] Returning seg_loss_weight 0.94 and dec_loss_weight 0.06
+[2026-12-06T01:42:41+08:00] EPOCH carpet 4/50 loss=0.292525 sec=5.67
+[2026-12-06T01:42:41+08:00] Returning seg_loss_weight 0.92 and dec_loss_weight 0.08
+[2026-12-06T01:42:46+08:00] EPOCH carpet 5/50 loss=0.253448 sec=5.92
+[2026-12-06T01:42:46+08:00] Returning seg_loss_weight 0.9 and dec_loss_weight 0.1
+[2026-12-06T01:42:52+08:00] EPOCH carpet 6/50 loss=0.224414 sec=5.49
+[2026-12-06T01:42:52+08:00] Returning seg_loss_weight 0.88 and dec_loss_weight 0.12
+[2026-12-06T01:42:57+08:00] EPOCH carpet 7/50 loss=0.198426 sec=5.39
+[2026-12-06T01:42:57+08:00] Returning seg_loss_weight 0.86 and dec_loss_weight 0.14
+[2026-12-06T01:43:03+08:00] EPOCH carpet 8/50 loss=0.177683 sec=5.48
+[2026-12-06T01:43:03+08:00] Returning seg_loss_weight 0.84 and dec_loss_weight 0.16
+[2026-12-06T01:43:08+08:00] EPOCH carpet 9/50 loss=0.157715 sec=5.54
+[2026-12-06T01:43:08+08:00] Returning seg_loss_weight 0.8200000000000001 and dec_loss_weight 0.18
+[2026-12-06T01:43:14+08:00] EPOCH carpet 10/50 loss=0.141799 sec=5.59
+[2026-12-06T01:43:14+08:00] Returning seg_loss_weight 0.8 and dec_loss_weight 0.2
+[2026-12-06T01:43:19+08:00] EPOCH carpet 11/50 loss=0.129562 sec=5.46
+[2026-12-06T01:43:19+08:00] Returning seg_loss_weight 0.78 and dec_loss_weight 0.22
+[2026-12-06T01:43:25+08:00] EPOCH carpet 12/50 loss=0.118153 sec=5.47
+[2026-12-06T01:43:25+08:00] Returning seg_loss_weight 0.76 and dec_loss_weight 0.24
+[2026-12-06T01:43:30+08:00] EPOCH carpet 13/50 loss=0.106463 sec=5.54
+[2026-12-06T01:43:30+08:00] Returning seg_loss_weight 0.74 and dec_loss_weight 0.26
+[2026-12-06T01:43:36+08:00] EPOCH carpet 14/50 loss=0.099600 sec=5.61
+[2026-12-06T01:43:36+08:00] Returning seg_loss_weight 0.72 and dec_loss_weight 0.28
+[2026-12-06T01:43:42+08:00] EPOCH carpet 15/50 loss=0.092148 sec=5.58
+[2026-12-06T01:43:42+08:00] Returning seg_loss_weight 0.7 and dec_loss_weight 0.3
+[2026-12-06T01:43:47+08:00] EPOCH carpet 16/50 loss=0.086183 sec=5.56
+[2026-12-06T01:43:47+08:00] Returning seg_loss_weight 0.6799999999999999 and dec_loss_weight 0.32
+[2026-12-06T01:43:53+08:00] EPOCH carpet 17/50 loss=0.080244 sec=5.64
+[2026-12-06T01:43:53+08:00] Returning seg_loss_weight 0.6599999999999999 and dec_loss_weight 0.34
+[2026-12-06T01:43:58+08:00] EPOCH carpet 18/50 loss=0.077070 sec=5.45
+[2026-12-06T01:43:58+08:00] Returning seg_loss_weight 0.64 and dec_loss_weight 0.36
+[2026-12-06T01:44:04+08:00] EPOCH carpet 19/50 loss=0.072138 sec=5.50
+[2026-12-06T01:44:04+08:00] Returning seg_loss_weight 0.62 and dec_loss_weight 0.38
+[2026-12-06T01:44:09+08:00] EPOCH carpet 20/50 loss=0.068953 sec=5.59
+[2026-12-06T01:44:09+08:00] Returning seg_loss_weight 0.6 and dec_loss_weight 0.4
+[2026-12-06T01:44:15+08:00] EPOCH carpet 21/50 loss=0.065819 sec=5.47
+[2026-12-06T01:44:15+08:00] Returning seg_loss_weight 0.5800000000000001 and dec_loss_weight 0.42
+[2026-12-06T01:44:20+08:00] EPOCH carpet 22/50 loss=0.063522 sec=5.52
+[2026-12-06T01:44:20+08:00] Returning seg_loss_weight 0.56 and dec_loss_weight 0.44
+[2026-12-06T01:44:26+08:00] EPOCH carpet 23/50 loss=0.062133 sec=5.51
+[2026-12-06T01:44:26+08:00] Returning seg_loss_weight 0.54 and dec_loss_weight 0.46
+[2026-12-06T01:44:31+08:00] EPOCH carpet 24/50 loss=0.060415 sec=5.52
+[2026-12-06T01:44:31+08:00] Returning seg_loss_weight 0.52 and dec_loss_weight 0.48
+[2026-12-06T01:44:37+08:00] EPOCH carpet 25/50 loss=0.057933 sec=5.59
+[2026-12-06T01:44:37+08:00] Returning seg_loss_weight 0.5 and dec_loss_weight 0.5
+[2026-12-06T01:44:42+08:00] EPOCH carpet 26/50 loss=0.057620 sec=5.49
+[2026-12-06T01:44:42+08:00] Returning seg_loss_weight 0.48 and dec_loss_weight 0.52
+[2026-12-06T01:44:48+08:00] EPOCH carpet 27/50 loss=0.056442 sec=5.50
+[2026-12-06T01:44:48+08:00] Returning seg_loss_weight 0.45999999999999996 and dec_loss_weight 0.54
+[2026-12-06T01:44:53+08:00] EPOCH carpet 28/50 loss=0.055243 sec=5.52
+[2026-12-06T01:44:53+08:00] Returning seg_loss_weight 0.43999999999999995 and dec_loss_weight 0.56
+[2026-12-06T01:44:59+08:00] EPOCH carpet 29/50 loss=0.053312 sec=5.52
+[2026-12-06T01:44:59+08:00] Returning seg_loss_weight 0.42000000000000004 and dec_loss_weight 0.58
+[2026-12-06T01:45:05+08:00] EPOCH carpet 30/50 loss=0.054137 sec=5.50
+[2026-12-06T01:45:05+08:00] Returning seg_loss_weight 0.4 and dec_loss_weight 0.6
+[2026-12-06T01:45:10+08:00] EPOCH carpet 31/50 loss=0.053477 sec=5.39
+[2026-12-06T01:45:10+08:00] Returning seg_loss_weight 0.38 and dec_loss_weight 0.62
+[2026-12-06T01:45:15+08:00] EPOCH carpet 32/50 loss=0.051264 sec=5.57
+[2026-12-06T01:45:15+08:00] Returning seg_loss_weight 0.36 and dec_loss_weight 0.64
+[2026-12-06T01:45:21+08:00] EPOCH carpet 33/50 loss=0.051402 sec=5.37
+[2026-12-06T01:45:21+08:00] Returning seg_loss_weight 0.33999999999999997 and dec_loss_weight 0.66
+[2026-12-06T01:45:26+08:00] EPOCH carpet 34/50 loss=0.049929 sec=5.65
+[2026-12-06T01:45:26+08:00] Returning seg_loss_weight 0.31999999999999995 and dec_loss_weight 0.68
+[2026-12-06T01:45:32+08:00] EPOCH carpet 35/50 loss=0.049852 sec=5.61
+[2026-12-06T01:45:32+08:00] Returning seg_loss_weight 0.30000000000000004 and dec_loss_weight 0.7
+[2026-12-06T01:45:38+08:00] EPOCH carpet 36/50 loss=0.049431 sec=5.52
+[2026-12-06T01:45:38+08:00] Returning seg_loss_weight 0.28 and dec_loss_weight 0.72
+[2026-12-06T01:45:43+08:00] EPOCH carpet 37/50 loss=0.049432 sec=5.40
+[2026-12-06T01:45:43+08:00] Returning seg_loss_weight 0.26 and dec_loss_weight 0.74
+[2026-12-06T01:45:49+08:00] EPOCH carpet 38/50 loss=0.048719 sec=5.52
+[2026-12-06T01:45:49+08:00] Returning seg_loss_weight 0.24 and dec_loss_weight 0.76
+[2026-12-06T01:45:54+08:00] EPOCH carpet 39/50 loss=0.050526 sec=5.38
+[2026-12-06T01:45:54+08:00] Returning seg_loss_weight 0.21999999999999997 and dec_loss_weight 0.78
+[2026-12-06T01:45:59+08:00] EPOCH carpet 40/50 loss=0.048840 sec=5.56
+[2026-12-06T01:45:59+08:00] Returning seg_loss_weight 0.19999999999999996 and dec_loss_weight 0.8
+[2026-12-06T01:46:05+08:00] EPOCH carpet 41/50 loss=0.046830 sec=5.53
+[2026-12-06T01:46:05+08:00] Returning seg_loss_weight 0.18000000000000005 and dec_loss_weight 0.82
+[2026-12-06T01:46:10+08:00] EPOCH carpet 42/50 loss=0.047478 sec=5.40
+[2026-12-06T01:46:10+08:00] Returning seg_loss_weight 0.16000000000000003 and dec_loss_weight 0.84
+[2026-12-06T01:46:16+08:00] EPOCH carpet 43/50 loss=0.048124 sec=5.40
+[2026-12-06T01:46:16+08:00] Returning seg_loss_weight 0.14 and dec_loss_weight 0.86
+[2026-12-06T01:46:22+08:00] EPOCH carpet 44/50 loss=0.046719 sec=5.69
+[2026-12-06T01:46:22+08:00] Returning seg_loss_weight 0.12 and dec_loss_weight 0.88
+[2026-12-06T01:46:27+08:00] EPOCH carpet 45/50 loss=0.048700 sec=5.51
+[2026-12-06T01:46:27+08:00] Returning seg_loss_weight 0.09999999999999998 and dec_loss_weight 0.9
+[2026-12-06T01:46:32+08:00] EPOCH carpet 46/50 loss=0.049902 sec=5.38
+[2026-12-06T01:46:32+08:00] Returning seg_loss_weight 0.07999999999999996 and dec_loss_weight 0.92
+[2026-12-06T01:46:38+08:00] EPOCH carpet 47/50 loss=0.047084 sec=5.39
+[2026-12-06T01:46:38+08:00] Returning seg_loss_weight 0.06000000000000005 and dec_loss_weight 0.94
+[2026-12-06T01:46:43+08:00] EPOCH carpet 48/50 loss=0.046599 sec=5.56
+[2026-12-06T01:46:43+08:00] Returning seg_loss_weight 0.040000000000000036 and dec_loss_weight 0.96
+[2026-12-06T01:46:49+08:00] EPOCH carpet 49/50 loss=0.046645 sec=5.39
+[2026-12-06T01:46:49+08:00] Returning seg_loss_weight 0.020000000000000018 and dec_loss_weight 0.98
+[2026-12-06T01:46:54+08:00] EPOCH carpet 50/50 loss=0.046666 sec=5.71
+[2026-12-06T01:47:33+08:00] DONE baseline_segdecnet carpet params=15638813 Rec@1%FPR=0.9392 CalibRec=0.9871 CalibFPR=0.0267 P-AUROC=0.9965 AUPRO=0.9612

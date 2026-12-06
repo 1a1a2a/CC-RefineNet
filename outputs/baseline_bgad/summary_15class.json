@@ -1,0 +1,439 @@
+{
+  "experiment_name": "baseline_bgad",
+  "completed_categories": 15,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "trainable_params": 2641920,
+  "macro_metrics": {
+    "Rec@1%FPR": 0.775024209927093,
+    "CalibRec": 0.8480948888683454,
+    "CalibFPR": 0.029610002397094323,
+    "P-AUROC": 0.9799584065210912,
+    "AUPRO": 0.9494702819217724
+  },
+  "per_category": {
+    "hazelnut": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "hazelnut",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "0806eef662fd24af8d5430bf35ebfb64b3003700bda244a939d8c02fa703e8bd",
+      "noisy_mask_sha256": "33e5e5d1a23aa774fcb0c2ba77a1c3f8dec2c58047e331c9fff3c3472e51637e",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.7166318465813903,
+        "tau_1pct": 1.9882150888442993,
+        "actual_fpr": 0.009999936662493429,
+        "p_auroc": 0.9873105920171142,
+        "aupro": 0.9210196062014253,
+        "calib_tau_1pct": 1.9255062341690063,
+        "calib_actual_fpr": 0.009999980224942797,
+        "test_fpr_at_calib_tau": 0.01755300029768628,
+        "test_recall_at_calib_tau": 0.7906261702505075
+      }
+    },
+    "screw": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "screw",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "4ad1549e3567287c16fee8420f781e24cb02cbae18ae44dd472d8bc6c58b2fcb",
+      "noisy_mask_sha256": "347155cde7d64f5c9db50ee40c5f31f531dd89e0d987a4df4cfd795cd1fb6e1c",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.9996855910887531,
+        "tau_1pct": 1.9202747344970703,
+        "actual_fpr": 0.00999998869233657,
+        "p_auroc": 0.9995956811238678,
+        "aupro": 0.9982344877926879,
+        "calib_tau_1pct": 1.9027535915374756,
+        "calib_actual_fpr": 0.009999990682905741,
+        "test_fpr_at_calib_tau": 0.013825766998810433,
+        "test_recall_at_calib_tau": 1.0
+      }
+    },
+    "pill": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "pill",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "57aff479c404fa1d416028ad4c8e9d555b8377f8c099bbc6f219589e178c077e",
+      "noisy_mask_sha256": "b577b25e15cddc217c5c5b0c701275e3dda748709d705be4b965911cd2ef1531",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.6663115796099288,
+        "tau_1pct": 2.135183095932007,
+        "actual_fpr": 0.009999952520682042,
+        "p_auroc": 0.9746963860918597,
+        "aupro": 0.976652667915543,
+        "calib_tau_1pct": 2.044853687286377,
+        "calib_actual_fpr": 0.009999995550044534,
+        "test_fpr_at_calib_tau": 0.02118623136146338,
+        "test_recall_at_calib_tau": 0.7535003332808806
+      }
+    },
+    "carpet": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "carpet",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "f9eabf9e1c0d930418e86abf31f1531a06eaa29c6b2007b079083842facedd45",
+      "noisy_mask_sha256": "7f67873066936336b14f4eb2fcc8486a55289a9397a99e2429d34492614e798c",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.9950121085949781,
+        "tau_1pct": 1.7165535688400269,
+        "actual_fpr": 0.009999970096835243,
+        "p_auroc": 0.9989883504266162,
+        "aupro": 0.9961738353109514,
+        "calib_tau_1pct": 1.3171815872192383,
+        "calib_actual_fpr": 0.0099999574075691,
+        "test_fpr_at_calib_tau": 0.04685837644226335,
+        "test_recall_at_calib_tau": 0.9999745082210987
+      }
+    },
+    "zipper": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "zipper",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "79c464a1ef9e55849a5054ca63f1ea76140a015264016c222734e645a7d284e1",
+      "noisy_mask_sha256": "f04a08c48f66cc98703643fbd32469cc9c129b9a52dbc869a2fefad028cdd79d",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.881429705146206,
+        "tau_1pct": 2.216398239135742,
+        "actual_fpr": 0.009999888850828718,
+        "p_auroc": 0.995815920845848,
+        "aupro": 0.9834882803724262,
+        "calib_tau_1pct": 2.003563642501831,
+        "calib_actual_fpr": 0.009999975154415308,
+        "test_fpr_at_calib_tau": 0.052839417852285894,
+        "test_recall_at_calib_tau": 0.9992125022892375
+      }
+    },
+    "grid": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "grid",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "b34d7a1debdeac5141ace2e37fe107b266ee9fc0b5dbcfffb16d64a77de41735",
+      "noisy_mask_sha256": "815e1bdf30e816d964aff211b1ba9c870bfe60efea4ca858431e953f019003b8",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.8195186883306218,
+        "tau_1pct": 1.7898072004318237,
+        "actual_fpr": 0.009999916322264477,
+        "p_auroc": 0.9929441507444156,
+        "aupro": 0.9816528475395796,
+        "calib_tau_1pct": 1.4942383766174316,
+        "calib_actual_fpr": 0.009999952567520135,
+        "test_fpr_at_calib_tau": 0.03550822014211895,
+        "test_recall_at_calib_tau": 0.9718354497242705
+      }
+    },
+    "leather": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "leather",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "94d77dd83fc871ed72cc06dad09ac5e7d5af01bdaf9917966a99b43591bc702d",
+      "noisy_mask_sha256": "b4da5b742f8035e1056e47852ad76d6625d9e233ba5ebc60e09b76a12ea8af28",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.9921888975016397,
+        "tau_1pct": 1.6350769996643066,
+        "actual_fpr": 0.009999992424576104,
+        "p_auroc": 0.9989503344456817,
+        "aupro": 0.9963300254515771,
+        "calib_tau_1pct": 1.1971392631530762,
+        "calib_actual_fpr": 0.009999960898751962,
+        "test_fpr_at_calib_tau": 0.06379161653810271,
+        "test_recall_at_calib_tau": 1.0
+      }
+    },
+    "capsule": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "capsule",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "f97221640c0e1c05962d67f0d0daaefcedb0325f134d474ef45d73727b2fb46d",
+      "noisy_mask_sha256": "66f1100d4b2d03ca509513c19353c65f08e8826c28e5aa21f3f70bb8eeca7124",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.754144318227041,
+        "tau_1pct": 1.986264705657959,
+        "actual_fpr": 0.00999998226872367,
+        "p_auroc": 0.9902779100304959,
+        "aupro": 0.9339183623915985,
+        "calib_tau_1pct": 1.8278380632400513,
+        "calib_actual_fpr": 0.009999986447862895,
+        "test_fpr_at_calib_tau": 0.03441583537962748,
+        "test_recall_at_calib_tau": 0.9436841430359093
+      }
+    },
+    "cable": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "cable",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "b49fbb75fdfa41e96455840216a96f2b1a0924e6507fa392994c760b85ed3ad0",
+      "noisy_mask_sha256": "9e5ac8219c4c2f829a4ac1ed2fd21adaa5260ebc42042724960e78c796f13003",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.7087366341650733,
+        "tau_1pct": 1.5218156576156616,
+        "actual_fpr": 0.00999999795360453,
+        "p_auroc": 0.9777342303597111,
+        "aupro": 0.9132095735748318,
+        "calib_tau_1pct": 1.4992865324020386,
+        "calib_actual_fpr": 0.009999970717703756,
+        "test_fpr_at_calib_tau": 0.013316713873599473,
+        "test_recall_at_calib_tau": 0.7379445216406773
+      }
+    },
+    "tile": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "tile",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "88803477392bda7890a2525f0aa91487291d271d46816b05fa15789433b80b9f",
+      "noisy_mask_sha256": "0319d1abde1cd37d23746ed7dcf212d070dd777cd52c1aae67e07636f4a6e502",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.6775814305477557,
+        "tau_1pct": 1.4029420614242554,
+        "actual_fpr": 0.009999956472513118,
+        "p_auroc": 0.971391688495641,
+        "aupro": 0.9325753900508582,
+        "calib_tau_1pct": 1.1697179079055786,
+        "calib_actual_fpr": 0.009999955539480026,
+        "test_fpr_at_calib_tau": 0.02943739755926872,
+        "test_recall_at_calib_tau": 0.8228697248209076
+      }
+    },
+    "wood": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "wood",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "4cbb7c013b18450c9ae51500567010bb65d56594394b5b2392bf1ec0558f47f1",
+      "noisy_mask_sha256": "5b029e261e5730877f2274c43ec0f142096f8a22d752e3d6cf1d5d0f16d3623c",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.5993682880606443,
+        "tau_1pct": 1.7950971126556396,
+        "actual_fpr": 0.009999936975594526,
+        "p_auroc": 0.9520306597390186,
+        "aupro": 0.9332821917100663,
+        "calib_tau_1pct": 1.473312258720398,
+        "calib_actual_fpr": 0.009999886992663179,
+        "test_fpr_at_calib_tau": 0.0397056663303749,
+        "test_recall_at_calib_tau": 0.7759520375689818
+      }
+    },
+    "metal_nut": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "metal_nut",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "d4c12244fb7b3b8fdc55b86145465b784b5f90e8342bb3f26e459a4e1b5bbaa3",
+      "noisy_mask_sha256": "8dcf5f691494f025cbcda506d25dd5b178d070d8df2d39220d1b476e2690b1ef",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.9140164210341446,
+        "tau_1pct": 2.08278751373291,
+        "actual_fpr": 0.009999940679337026,
+        "p_auroc": 0.9958211410418013,
+        "aupro": 0.9652032158730828,
+        "calib_tau_1pct": 2.034820079803467,
+        "calib_actual_fpr": 0.009999986447862895,
+        "test_fpr_at_calib_tau": 0.018205511466764315,
+        "test_recall_at_calib_tau": 0.9552665856835512
+      }
+    },
+    "bottle": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "bottle",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "1fa41cb0117d9e749449bf19a5b0860a16b60592d47e631cfb5fb5d46fec4b26",
+      "noisy_mask_sha256": "7a650aebf91f19e59c2fa7ca6e681044ec4d371a5d7305c402dcfae21c78081f",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.9617947260050896,
+        "tau_1pct": 2.3820369243621826,
+        "actual_fpr": 0.009999950398860797,
+        "p_auroc": 0.9974504884664726,
+        "aupro": 0.9861440476346894,
+        "calib_tau_1pct": 2.257591962814331,
+        "calib_actual_fpr": 0.009999965598421198,
+        "test_fpr_at_calib_tau": 0.03440127592166808,
+        "test_recall_at_calib_tau": 0.9998785556960139
+      }
+    },
+    "transistor": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "transistor",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "9157be0f87892faa00a0ebd952032d20681144d133a61cbf9899bf40a7cd8e84",
+      "noisy_mask_sha256": "16f984f42784fca4eb946eb2924d8c93952911933db0171c0b9854f95f1812fd",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.38260061176752835,
+        "tau_1pct": 1.8602756261825562,
+        "actual_fpr": 0.009999995073602837,
+        "p_auroc": 0.8940611329321477,
+        "aupro": 0.835846708266997,
+        "calib_tau_1pct": 1.8484139442443848,
+        "calib_actual_fpr": 0.009999949371261384,
+        "test_fpr_at_calib_tau": 0.0117750744994411,
+        "test_recall_at_calib_tau": 0.3950724438998895
+      }
+    },
+    "toothbrush": {
+      "experiment_name": "baseline_bgad",
+      "mode": "supervised_baseline",
+      "category": "toothbrush",
+      "seed": 42,
+      "fold_id": 0,
+      "config_sha256": "0e4881402f1693f9722174d9791aac9c18e6986e0f015081b13fbf7a1df521ad",
+      "noisy_mask_sha256": "612caf1307670075767d52c56711cf1cccfe523d31487f34d49ae196d2944a86",
+      "epochs_completed": 25,
+      "trainable_params": 2641920,
+      "backbone": "tf_efficientnet_b6",
+      "input_size": [
+        256,
+        256
+      ],
+      "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+      "metrics": {
+        "recall_at_1pct_fpr": 0.5563423022455999,
+        "tau_1pct": 2.1764137744903564,
+        "actual_fpr": 0.009999930017900055,
+        "p_auroc": 0.9723074310556784,
+        "aupro": 0.8883229887402709,
+        "calib_tau_1pct": 2.1712124347686768,
+        "calib_actual_fpr": 0.009999850926491853,
+        "test_fpr_at_calib_tau": 0.01132993129293978,
+        "test_recall_at_calib_tau": 0.5756063569132556
+      }
+    }
+  }
+}

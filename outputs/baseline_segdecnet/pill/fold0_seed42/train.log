@@ -1,0 +1,103 @@
+[2026-12-06T01:33:59+08:00] Returning dec_gradient_multiplier 0
+[2026-12-06T01:33:59+08:00] START baseline_segdecnet pill mask_sha=b577b25e15cddc217c5c5b0c701275e3dda748709d705be4b965911cd2ef1531
+[2026-12-06T01:33:59+08:00] Returning seg_loss_weight 1.0 and dec_loss_weight 0.0
+[2026-12-06T01:34:10+08:00] EPOCH pill 1/50 loss=0.559628 sec=11.14
+[2026-12-06T01:34:10+08:00] Returning seg_loss_weight 0.98 and dec_loss_weight 0.02
+[2026-12-06T01:34:18+08:00] EPOCH pill 2/50 loss=0.351134 sec=8.68
+[2026-12-06T01:34:18+08:00] Returning seg_loss_weight 0.96 and dec_loss_weight 0.04
+[2026-12-06T01:34:27+08:00] EPOCH pill 3/50 loss=0.261760 sec=8.69
+[2026-12-06T01:34:27+08:00] Returning seg_loss_weight 0.94 and dec_loss_weight 0.06
+[2026-12-06T01:34:36+08:00] EPOCH pill 4/50 loss=0.218516 sec=8.66
+[2026-12-06T01:34:36+08:00] Returning seg_loss_weight 0.92 and dec_loss_weight 0.08
+[2026-12-06T01:34:45+08:00] EPOCH pill 5/50 loss=0.195670 sec=8.81
+[2026-12-06T01:34:45+08:00] Returning seg_loss_weight 0.9 and dec_loss_weight 0.1
+[2026-12-06T01:34:53+08:00] EPOCH pill 6/50 loss=0.185388 sec=8.74
+[2026-12-06T01:34:53+08:00] Returning seg_loss_weight 0.88 and dec_loss_weight 0.12
+[2026-12-06T01:35:02+08:00] EPOCH pill 7/50 loss=0.176173 sec=8.73
+[2026-12-06T01:35:02+08:00] Returning seg_loss_weight 0.86 and dec_loss_weight 0.14
+[2026-12-06T01:35:11+08:00] EPOCH pill 8/50 loss=0.167674 sec=8.73
+[2026-12-06T01:35:11+08:00] Returning seg_loss_weight 0.84 and dec_loss_weight 0.16
+[2026-12-06T01:35:20+08:00] EPOCH pill 9/50 loss=0.159908 sec=8.71
+[2026-12-06T01:35:20+08:00] Returning seg_loss_weight 0.8200000000000001 and dec_loss_weight 0.18
+[2026-12-06T01:35:29+08:00] EPOCH pill 10/50 loss=0.152056 sec=9.11
+[2026-12-06T01:35:29+08:00] Returning seg_loss_weight 0.8 and dec_loss_weight 0.2
+[2026-12-06T01:35:38+08:00] EPOCH pill 11/50 loss=0.137066 sec=9.26
+[2026-12-06T01:35:38+08:00] Returning seg_loss_weight 0.78 and dec_loss_weight 0.22
+[2026-12-06T01:35:47+08:00] EPOCH pill 12/50 loss=0.130044 sec=8.75
+[2026-12-06T01:35:47+08:00] Returning seg_loss_weight 0.76 and dec_loss_weight 0.24
+[2026-12-06T01:35:55+08:00] EPOCH pill 13/50 loss=0.108294 sec=8.74
+[2026-12-06T01:35:55+08:00] Returning seg_loss_weight 0.74 and dec_loss_weight 0.26
+[2026-12-06T01:36:04+08:00] EPOCH pill 14/50 loss=0.105588 sec=8.76
+[2026-12-06T01:36:04+08:00] Returning seg_loss_weight 0.72 and dec_loss_weight 0.28
+[2026-12-06T01:36:13+08:00] EPOCH pill 15/50 loss=0.084790 sec=8.85
+[2026-12-06T01:36:13+08:00] Returning seg_loss_weight 0.7 and dec_loss_weight 0.3
+[2026-12-06T01:36:22+08:00] EPOCH pill 16/50 loss=0.079956 sec=8.76
+[2026-12-06T01:36:22+08:00] Returning seg_loss_weight 0.6799999999999999 and dec_loss_weight 0.32
+[2026-12-06T01:36:31+08:00] EPOCH pill 17/50 loss=0.071557 sec=8.75
+[2026-12-06T01:36:31+08:00] Returning seg_loss_weight 0.6599999999999999 and dec_loss_weight 0.34
+[2026-12-06T01:36:39+08:00] EPOCH pill 18/50 loss=0.063247 sec=8.73
+[2026-12-06T01:36:39+08:00] Returning seg_loss_weight 0.64 and dec_loss_weight 0.36
+[2026-12-06T01:36:48+08:00] EPOCH pill 19/50 loss=0.061621 sec=8.76
+[2026-12-06T01:36:48+08:00] Returning seg_loss_weight 0.62 and dec_loss_weight 0.38
+[2026-12-06T01:36:57+08:00] EPOCH pill 20/50 loss=0.053835 sec=9.31
+[2026-12-06T01:36:57+08:00] Returning seg_loss_weight 0.6 and dec_loss_weight 0.4
+[2026-12-06T01:37:06+08:00] EPOCH pill 21/50 loss=0.049946 sec=8.90
+[2026-12-06T01:37:06+08:00] Returning seg_loss_weight 0.5800000000000001 and dec_loss_weight 0.42
+[2026-12-06T01:37:15+08:00] EPOCH pill 22/50 loss=0.049904 sec=8.92
+[2026-12-06T01:37:15+08:00] Returning seg_loss_weight 0.56 and dec_loss_weight 0.44
+[2026-12-06T01:37:24+08:00] EPOCH pill 23/50 loss=0.060865 sec=8.64
+[2026-12-06T01:37:24+08:00] Returning seg_loss_weight 0.54 and dec_loss_weight 0.46
+[2026-12-06T01:37:33+08:00] EPOCH pill 24/50 loss=0.047044 sec=8.83
+[2026-12-06T01:37:33+08:00] Returning seg_loss_weight 0.52 and dec_loss_weight 0.48
+[2026-12-06T01:37:41+08:00] EPOCH pill 25/50 loss=0.043413 sec=8.89
+[2026-12-06T01:37:41+08:00] Returning seg_loss_weight 0.5 and dec_loss_weight 0.5
+[2026-12-06T01:37:50+08:00] EPOCH pill 26/50 loss=0.048000 sec=8.65
+[2026-12-06T01:37:50+08:00] Returning seg_loss_weight 0.48 and dec_loss_weight 0.52
+[2026-12-06T01:37:59+08:00] EPOCH pill 27/50 loss=0.068534 sec=8.66
+[2026-12-06T01:37:59+08:00] Returning seg_loss_weight 0.45999999999999996 and dec_loss_weight 0.54
+[2026-12-06T01:38:07+08:00] EPOCH pill 28/50 loss=0.055889 sec=8.68
+[2026-12-06T01:38:07+08:00] Returning seg_loss_weight 0.43999999999999995 and dec_loss_weight 0.56
+[2026-12-06T01:38:16+08:00] EPOCH pill 29/50 loss=0.042806 sec=8.79
+[2026-12-06T01:38:16+08:00] Returning seg_loss_weight 0.42000000000000004 and dec_loss_weight 0.58
+[2026-12-06T01:38:25+08:00] EPOCH pill 30/50 loss=0.040248 sec=8.94
+[2026-12-06T01:38:25+08:00] Returning seg_loss_weight 0.4 and dec_loss_weight 0.6
+[2026-12-06T01:38:34+08:00] EPOCH pill 31/50 loss=0.043134 sec=8.66
+[2026-12-06T01:38:34+08:00] Returning seg_loss_weight 0.38 and dec_loss_weight 0.62
+[2026-12-06T01:38:43+08:00] EPOCH pill 32/50 loss=0.042805 sec=8.65
+[2026-12-06T01:38:43+08:00] Returning seg_loss_weight 0.36 and dec_loss_weight 0.64
+[2026-12-06T01:38:51+08:00] EPOCH pill 33/50 loss=0.038503 sec=8.81
+[2026-12-06T01:38:51+08:00] Returning seg_loss_weight 0.33999999999999997 and dec_loss_weight 0.66
+[2026-12-06T01:39:00+08:00] EPOCH pill 34/50 loss=0.036835 sec=8.93
+[2026-12-06T01:39:00+08:00] Returning seg_loss_weight 0.31999999999999995 and dec_loss_weight 0.68
+[2026-12-06T01:39:09+08:00] EPOCH pill 35/50 loss=0.037656 sec=8.76
+[2026-12-06T01:39:09+08:00] Returning seg_loss_weight 0.30000000000000004 and dec_loss_weight 0.7
+[2026-12-06T01:39:18+08:00] EPOCH pill 36/50 loss=0.041208 sec=8.66
+[2026-12-06T01:39:18+08:00] Returning seg_loss_weight 0.28 and dec_loss_weight 0.72
+[2026-12-06T01:39:26+08:00] EPOCH pill 37/50 loss=0.040632 sec=8.66
+[2026-12-06T01:39:26+08:00] Returning seg_loss_weight 0.26 and dec_loss_weight 0.74
+[2026-12-06T01:39:35+08:00] EPOCH pill 38/50 loss=0.039363 sec=8.67
+[2026-12-06T01:39:35+08:00] Returning seg_loss_weight 0.24 and dec_loss_weight 0.76
+[2026-12-06T01:39:44+08:00] EPOCH pill 39/50 loss=0.037545 sec=8.67
+[2026-12-06T01:39:44+08:00] Returning seg_loss_weight 0.21999999999999997 and dec_loss_weight 0.78
+[2026-12-06T01:39:52+08:00] EPOCH pill 40/50 loss=0.042626 sec=8.79
+[2026-12-06T01:39:52+08:00] Returning seg_loss_weight 0.19999999999999996 and dec_loss_weight 0.8
+[2026-12-06T01:40:01+08:00] EPOCH pill 41/50 loss=0.043727 sec=8.62
+[2026-12-06T01:40:01+08:00] Returning seg_loss_weight 0.18000000000000005 and dec_loss_weight 0.82
+[2026-12-06T01:40:10+08:00] EPOCH pill 42/50 loss=0.041329 sec=8.69
+[2026-12-06T01:40:10+08:00] Returning seg_loss_weight 0.16000000000000003 and dec_loss_weight 0.84
+[2026-12-06T01:40:18+08:00] EPOCH pill 43/50 loss=0.038835 sec=8.64
+[2026-12-06T01:40:18+08:00] Returning seg_loss_weight 0.14 and dec_loss_weight 0.86
+[2026-12-06T01:40:27+08:00] EPOCH pill 44/50 loss=0.034057 sec=8.84
+[2026-12-06T01:40:27+08:00] Returning seg_loss_weight 0.12 and dec_loss_weight 0.88
+[2026-12-06T01:40:36+08:00] EPOCH pill 45/50 loss=0.035508 sec=8.74
+[2026-12-06T01:40:36+08:00] Returning seg_loss_weight 0.09999999999999998 and dec_loss_weight 0.9
+[2026-12-06T01:40:45+08:00] EPOCH pill 46/50 loss=0.038708 sec=8.67
+[2026-12-06T01:40:45+08:00] Returning seg_loss_weight 0.07999999999999996 and dec_loss_weight 0.92
+[2026-12-06T01:40:53+08:00] EPOCH pill 47/50 loss=0.037469 sec=8.70
+[2026-12-06T01:40:53+08:00] Returning seg_loss_weight 0.06000000000000005 and dec_loss_weight 0.94
+[2026-12-06T01:41:02+08:00] EPOCH pill 48/50 loss=0.034571 sec=8.65
+[2026-12-06T01:41:02+08:00] Returning seg_loss_weight 0.040000000000000036 and dec_loss_weight 0.96
+[2026-12-06T01:41:11+08:00] EPOCH pill 49/50 loss=0.035431 sec=8.70
+[2026-12-06T01:41:11+08:00] Returning seg_loss_weight 0.020000000000000018 and dec_loss_weight 0.98
+[2026-12-06T01:41:20+08:00] EPOCH pill 50/50 loss=0.035046 sec=8.83
+[2026-12-06T01:41:57+08:00] DONE baseline_segdecnet pill params=15638813 Rec@1%FPR=0.2450 CalibRec=0.3639 CalibFPR=0.0224 P-AUROC=0.7647 AUPRO=0.9096

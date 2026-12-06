@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "leather",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "94d77dd83fc871ed72cc06dad09ac5e7d5af01bdaf9917966a99b43591bc702d",
+  "noisy_mask_sha256": "b4da5b742f8035e1056e47852ad76d6625d9e233ba5ebc60e09b76a12ea8af28",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9921888975016397,
+    "tau_1pct": 1.6350769996643066,
+    "actual_fpr": 0.009999992424576104,
+    "p_auroc": 0.9989503344456817,
+    "aupro": 0.9963300254515771,
+    "calib_tau_1pct": 1.1971392631530762,
+    "calib_actual_fpr": 0.009999960898751962,
+    "test_fpr_at_calib_tau": 0.06379161653810271,
+    "test_recall_at_calib_tau": 1.0
+  }
+}

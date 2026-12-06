@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "metal_nut",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "d4c12244fb7b3b8fdc55b86145465b784b5f90e8342bb3f26e459a4e1b5bbaa3",
+  "noisy_mask_sha256": "8dcf5f691494f025cbcda506d25dd5b178d070d8df2d39220d1b476e2690b1ef",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9140164210341446,
+    "tau_1pct": 2.08278751373291,
+    "actual_fpr": 0.009999940679337026,
+    "p_auroc": 0.9958211410418013,
+    "aupro": 0.9652032158730828,
+    "calib_tau_1pct": 2.034820079803467,
+    "calib_actual_fpr": 0.009999986447862895,
+    "test_fpr_at_calib_tau": 0.018205511466764315,
+    "test_recall_at_calib_tau": 0.9552665856835512
+  }
+}

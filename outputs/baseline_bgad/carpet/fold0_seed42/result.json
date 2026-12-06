@@ -1,0 +1,28 @@
+{
+  "experiment_name": "baseline_bgad",
+  "mode": "supervised_baseline",
+  "category": "carpet",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "f9eabf9e1c0d930418e86abf31f1531a06eaa29c6b2007b079083842facedd45",
+  "noisy_mask_sha256": "7f67873066936336b14f4eb2fcc8486a55289a9397a99e2429d34492614e798c",
+  "epochs_completed": 25,
+  "trainable_params": 2641920,
+  "backbone": "tf_efficientnet_b6",
+  "input_size": [
+    256,
+    256
+  ],
+  "score_formula": "log_likelihood_per_feature_dimension_bank_fit",
+  "metrics": {
+    "recall_at_1pct_fpr": 0.9950121085949781,
+    "tau_1pct": 1.7165535688400269,
+    "actual_fpr": 0.009999970096835243,
+    "p_auroc": 0.9989883504266162,
+    "aupro": 0.9961738353109514,
+    "calib_tau_1pct": 1.3171815872192383,
+    "calib_actual_fpr": 0.0099999574075691,
+    "test_fpr_at_calib_tau": 0.04685837644226335,
+    "test_recall_at_calib_tau": 0.9999745082210987
+  }
+}

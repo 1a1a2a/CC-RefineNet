@@ -1,0 +1,27 @@
+{
+  "experiment_name": "baseline_segdecnet",
+  "mode": "supervised_baseline",
+  "category": "wood",
+  "seed": 42,
+  "fold_id": 0,
+  "config_sha256": "e36961060731150afbd6058b6f662cb32857391e915fd9b6d466c0b108dac64e",
+  "noisy_mask_sha256": "5b029e261e5730877f2274c43ec0f142096f8a22d752e3d6cf1d5d0f16d3623c",
+  "epochs_completed": 50,
+  "trainable_params": 15638813,
+  "backbone": "SegDecNet CNN",
+  "input_size": [
+    640,
+    232
+  ],
+  "metrics": {
+    "recall_at_1pct_fpr": 0.36945136414021623,
+    "tau_1pct": 0.3540053963661194,
+    "actual_fpr": 0.009999936975594526,
+    "p_auroc": 0.7991213879750878,
+    "aupro": 0.7422879822257902,
+    "calib_tau_1pct": 0.16174347698688507,
+    "calib_actual_fpr": 0.009999947102948723,
+    "test_fpr_at_calib_tau": 0.024986170991029687,
+    "test_recall_at_calib_tau": 0.5153196104840344
+  }
+}
