@@ -100,13 +100,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--gpus", type=int, nargs="+", required=True)
+    parser.add_argument("--methods", choices=tuple(OPTIONS), nargs="+", default=tuple(OPTIONS))
     parser.add_argument("--bgad-pair-gpu", type=int, help="GPU with capacity for a second BGAD run")
     args = parser.parse_args()
     if args.bgad_pair_gpu is not None and args.bgad_pair_gpu not in args.gpus:
         parser.error("--bgad-pair-gpu must be included in --gpus")
     output = Path(load_config(args.config)["paths"]["output_dir"])
     directories = {(method, category): output / f"baseline_{method}" / category / "fold0_seed42"
-                   for method in OPTIONS for category in reversed(ALL_15_CATEGORIES)}
+                   for method in args.methods for category in ALL_15_CATEGORIES}
+    category_order = {category: index for index, category in enumerate(ALL_15_CATEGORIES)}
     children = {}
     retries = Counter()
     failed = set()
@@ -150,7 +152,8 @@ def main() -> None:
             time.sleep(20)
             continue
         now = time.monotonic()
-        for gpu in args.gpus:
+        devices = sorted(args.gpus, key=lambda gpu: (gpu == args.bgad_pair_gpu and any(device == gpu for device, _ in active)))
+        for gpu in devices:
             if gpu not in memory:
                 continue
             on_gpu = [job for device, job in active if device == gpu]
@@ -175,6 +178,7 @@ def main() -> None:
             job = max(options, key=lambda item: (
                 (directories[item] / "weights" / "checkpoint.pt").is_file(),
                 backlog[item[0]] / (workers[item[0]] + 1),
+                category_order[item[1]] if bgad_pair else -category_order[item[1]],
             ))
             children[job] = launch(job, gpu, output, args.config.resolve())
             active.add((gpu, job))

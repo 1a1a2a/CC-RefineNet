@@ -35,6 +35,13 @@ SUPERVISED_BASELINES = {
     "baseline_segdecnet": "SegDecNet",
 }
 
+BASELINE_PROTOCOL_NOTES = {
+    "baseline_supersimplenet": "SuperSimpleNet 使用 JIMS 分支的 Sensum 有监督超参，输入为 256×256，训练 300 轮。",
+    "baseline_bgad": "BGAD 按作者的监督训练配置执行 25 个阶段，每阶段 8 个子轮次。分数归一化常数从 `bank_fit` 拟合。",
+    "baseline_prnet": "PRNet 使用 `xcyao00/PRNet` 社区复现，训练 700 轮。训练数据限于协议指定的 MVTec AD 样本，关闭依赖 DTD 的合成分支。",
+    "baseline_segdecnet": "SegDecNet 使用作者的 KSDD2 全监督配置，输入为 640×232，训练 50 轮。",
+}
+
 METRICS = {
     "Rec@1%FPR": "recall_at_1pct_fpr",
     "CalibRec": "test_recall_at_calib_tau",
@@ -95,8 +102,11 @@ def verify_category(name: str, config: str, category: str, output_dir: Path, mas
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "outputs")
-    parser.add_argument("--with-baselines", action="store_true")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--with-baselines", action="store_true")
+    comparison.add_argument("--baselines", choices=tuple(SUPERVISED_BASELINES), nargs="+")
     args = parser.parse_args()
+    selected_baselines = set(SUPERVISED_BASELINES if args.with_baselines else args.baselines or ())
     output_dir = args.output_dir.resolve()
     expected_hashes = mask_hashes(load_config())
     headers = ["实验", "类别数", "骨干", "输入", "可训练参数", *METRICS]
@@ -129,11 +139,13 @@ def main() -> None:
     ]
     ablation_path = output_dir / "ablation_verified.md"
     atomic_write_text(ablation_path, "\n".join(["# CC-RefineNet 消融结果", "", *protocol_notes, "", *rows, ""]))
-    if args.with_baselines:
+    if selected_baselines:
         # The full proposed model is the common comparison reference.
         comparison_rows = [rows[0].replace("实验", "方法", 1), rows[1],
                            rows[2].replace("ablation_full_final", "CC-RefineNet（完整模型）", 1)]
         for name, display_name in SUPERVISED_BASELINES.items():
+            if name not in selected_baselines:
+                continue
             summary = json.loads((output_dir / name / "summary_15class.json").read_text())
             categories = summary["per_category"]
             if summary["completed_categories"] != 15 or set(categories) != set(expected_hashes):
@@ -160,15 +172,13 @@ def main() -> None:
             "",
             "监督对照的训练配置与数据适配如下。",
             "",
-            "- SuperSimpleNet 使用 JIMS 分支的 Sensum 有监督超参，输入为 256×256，训练 300 轮。",
-            "- BGAD 按作者的监督训练配置执行 25 个阶段，每阶段 8 个子轮次。分数归一化常数从 `bank_fit` 拟合。",
-            "- PRNet 使用 `xcyao00/PRNet` 社区复现，训练 700 轮。训练数据限于协议指定的 MVTec AD 样本，关闭依赖 DTD 的合成分支。",
-            "- SegDecNet 使用作者的 KSDD2 全监督配置，输入为 640×232，训练 50 轮。",
+            *(f"- {note}" for name, note in BASELINE_PROTOCOL_NOTES.items() if name in selected_baselines),
             "",
         ]
         comparison_path = output_dir / "comparison_verified.md"
         atomic_write_text(comparison_path, "\n".join(report))
-        print(f"Verified 12 methods × 15 categories. Tables saved to {ablation_path} and {comparison_path}")
+        count = len(ABLATIONS) + len(selected_baselines)
+        print(f"Verified {count} methods × 15 categories. Tables saved to {ablation_path} and {comparison_path}")
     else:
         print(f"Verified 8 methods × 15 categories. Report saved to {ablation_path}")
 
