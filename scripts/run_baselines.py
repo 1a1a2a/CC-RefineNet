@@ -16,13 +16,15 @@ from pathlib import Path
 import yaml
 
 from run_all15 import ALL_15_CATEGORIES, PROJECT_ROOT, _assign_buckets
-from verify_ablations import METRICS, mask_hashes
+from verify_ablations import BGAD_SCORE_FORMULA, METRICS, mask_hashes
 from cc_refinenet.config import DEFAULT_CONFIG_PATH, load_config
 from cc_refinenet.utils import atomic_json, canonical_sha256
 
 
 def _verified_result(output: Path, experiment_name: str, category: str, mask_hash: str) -> tuple[dict, dict]:
     row = json.loads((output / "result.json").read_text())
+    if experiment_name == "baseline_bgad" and row.get("score_formula") != BGAD_SCORE_FORMULA:
+        raise ValueError(f"BGAD scoring formula not verified for {category}")
     locked = yaml.safe_load((output / "config_resolved.yaml").read_text())
     expected_sha = canonical_sha256({key: value for key, value in locked.items() if key != "config_sha256"})
     if (
@@ -70,7 +72,7 @@ def main() -> None:
     pending = pending_categories(cfg, directory, experiment_name, masks, entry_options)
     if args.verify_only:
         if pending:
-            raise ValueError(f"Missing category results for {experiment_name}: {', '.join(pending)}")
+            raise ValueError(f"Missing verified category results for {experiment_name}: {', '.join(pending)}")
         summarize(directory, experiment_name, masks)
         return
     categories = _assign_buckets(pending, len(args.gpus))
@@ -120,7 +122,11 @@ def pending_categories(cfg: dict, directory: Path, experiment_name: str, masks: 
         pending = []
         for category in ALL_15_CATEGORIES:
             output = directory / category / "fold0_seed42"
-            if not (output / "result.json").is_file():
+            result_path = output / "result.json"
+            if not result_path.is_file() or (
+                experiment_name == "baseline_bgad"
+                and json.loads(result_path.read_text()).get("score_formula") != BGAD_SCORE_FORMULA
+            ):
                 pending.append(category)
                 continue
             _, locked = _verified_result(output, experiment_name, category, masks[category])

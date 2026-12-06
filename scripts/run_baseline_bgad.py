@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -25,11 +26,16 @@ from baseline_protocol import (
     stage_copy_paste_inputs,
 )
 
+from verify_ablations import BGAD_SCORE_FORMULA
+
 
 def main() -> None:
     parser = baseline_parser(__doc__)
     parser.add_argument("--score-reference", required=True, choices=["bank_fit"])
+    parser.add_argument("--evaluate-only", action="store_true", help="Re-evaluate completed training weights")
     args = parser.parse_args()
+    if args.evaluate_only and args.no_resume:
+        parser.error("--evaluate-only requires saved training weights")
     upstream = PROJECT_ROOT / "baselines" / "BGAD"
     revision = subprocess.check_output(["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True).strip()
     loss_patch = PROJECT_ROOT / "scripts" / "patches" / "bgad-return-training-loss.patch"
@@ -72,37 +78,15 @@ def main() -> None:
         "optimizer": "Adam",
         "upstream_config": settings,
     })
-    if run.completed(not args.no_resume):
-        return
+    completed = run.completed(not args.no_resume)
+    if completed:
+        previous = json.loads((run.directory / "result.json").read_text())
+        if previous.get("score_formula") == BGAD_SCORE_FORMULA:
+            return
+    if args.evaluate_only and not completed:
+        raise FileNotFoundError(f"Completed BGAD training required for {split.category}")
 
-    # The original CopyPaste augmenter reads matched image, mask and foreground files.
-    # Stage only training images and masks derived from the shared protocol.
     edge = protocol["data"]["image_size"]
-    staging, bank_fit_rows, defect_rows = stage_copy_paste_inputs(run, upstream / "fg_mask.zip")
-
-    # Keep the upstream augmentation and sampling while providing the approved rows.
-    if not hasattr(Image, "ANTIALIAS"):
-        Image.ANTIALIAS = Image.Resampling.LANCZOS
-
-    class CopyPasteDataset(MVTecFSCopyPasteDataset):
-        def __init__(self, config):
-            super().__init__(config)
-            self.direct_end = len(self.n_imgs) + self.anomaly_nums * self.reuse_times
-            load = super().__getitem__
-            self.direct_items = [load(i) for i in range(len(self.n_imgs) + self.anomaly_nums)]
-
-        def load_dataset_folder(self):
-            return (*map(list, zip(*bank_fit_rows)), *map(list, zip(*defect_rows)))
-
-        def __getitem__(self, index):
-            if index >= self.direct_end:
-                return super().__getitem__(index)
-            if index >= len(self.n_imgs):
-                index = len(self.n_imgs) + (index - len(self.n_imgs)) % self.anomaly_nums
-            return self.direct_items[index]
-
-    paste_dataset = CopyPasteDataset(preset)
-    os.chdir(staging)
     normalize = T.Normalize(preset.norm_mean, preset.norm_std)
 
     class ImageDataset(Dataset):
@@ -116,21 +100,54 @@ def main() -> None:
             image = normalize(T.functional.to_tensor(resize_rgb(self.samples[index], preset.img_size)))
             return image, 0, torch.zeros((1, *preset.img_size)), "", ""
 
-    normal_dataset = ImageDataset(split.bank_fit)
-    normal_loader = DataLoader(normal_dataset, batch_size=preset.batch_size, shuffle=True,
-                               num_workers=preset.num_workers, drop_last=True, pin_memory=True)
-    paste_loader = DataLoader(paste_dataset, batch_size=preset.batch_size, shuffle=True,
-                              num_workers=preset.num_workers, drop_last=True, pin_memory=True)
+    if not completed:
+        # The original CopyPaste augmenter reads matched image, mask and foreground files.
+        # Stage only training images and masks derived from the shared protocol.
+        staging, bank_fit_rows, defect_rows = stage_copy_paste_inputs(run, upstream / "fg_mask.zip")
+
+        # Keep the upstream augmentation and sampling while providing the approved rows.
+        if not hasattr(Image, "ANTIALIAS"):
+            Image.ANTIALIAS = Image.Resampling.LANCZOS
+
+        class CopyPasteDataset(MVTecFSCopyPasteDataset):
+            def __init__(self, config):
+                super().__init__(config)
+                self.direct_end = len(self.n_imgs) + self.anomaly_nums * self.reuse_times
+                load = super().__getitem__
+                self.direct_items = [load(i) for i in range(len(self.n_imgs) + self.anomaly_nums)]
+
+            def load_dataset_folder(self):
+                return (*map(list, zip(*bank_fit_rows)), *map(list, zip(*defect_rows)))
+
+            def __getitem__(self, index):
+                if index >= self.direct_end:
+                    return super().__getitem__(index)
+                if index >= len(self.n_imgs):
+                    index = len(self.n_imgs) + (index - len(self.n_imgs)) % self.anomaly_nums
+                return self.direct_items[index]
+
+        paste_dataset = CopyPasteDataset(preset)
+        os.chdir(staging)
+        normal_dataset = ImageDataset(split.bank_fit)
+        normal_loader = DataLoader(normal_dataset, batch_size=preset.batch_size, shuffle=True,
+                                   num_workers=preset.num_workers, drop_last=True, pin_memory=True)
+        paste_loader = DataLoader(paste_dataset, batch_size=preset.batch_size, shuffle=True,
+                                  num_workers=preset.num_workers, drop_last=True, pin_memory=True)
+
     encoder = timm.create_model(preset.backbone_arch, features_only=True, pretrained=True,
                                 out_indices=tuple(range(1, preset.feature_levels + 1))).to(device).eval()
     encoder.requires_grad_(False)
     decoders = torch.nn.ModuleList(load_flow_model(preset, channels) for channels in encoder.feature_info.channels()).to(device)
-    optimizer = torch.optim.Adam(decoders.parameters(), lr=preset.lr)
+    if completed:
+        run.log(f"RE-EVALUATE {split.category} from saved final weights")
+        decoders.load_state_dict(torch.load(run.weights / "last.pt", map_location="cpu", weights_only=True))
+    else:
+        optimizer = torch.optim.Adam(decoders.parameters(), lr=preset.lr)
 
-    def train_epoch(epoch: int) -> float:
-        return train_meta_epoch(preset, epoch, [normal_loader, paste_loader], encoder, decoders, optimizer)
+        def train_epoch(epoch: int) -> float:
+            return train_meta_epoch(preset, epoch, [normal_loader, paste_loader], encoder, decoders, optimizer)
 
-    run.train_epochs(decoders, optimizer, train_epoch, not args.no_resume)
+        run.train_epochs(decoders, optimizer, train_epoch, not args.no_resume)
     decoders.eval()
 
     @torch.no_grad()
@@ -144,7 +161,8 @@ def main() -> None:
                 conditions = positions.permute(1, 2, 0).reshape(height * width, -1).repeat(n, 1)
                 patches = features.permute(0, 2, 3, 1).reshape(-1, c)
                 latent, log_det = decoder(patches, [conditions])
-                maps.append(get_logp(c, latent, log_det).reshape(n, 1, height, width).cpu())
+                logp = get_logp(c, latent, log_det) / c
+                maps.append(logp.reshape(n, 1, height, width).cpu())
         return [torch.cat(maps) for maps in outputs]
 
     reference = log_likelihoods(split.bank_fit)
@@ -164,7 +182,7 @@ def main() -> None:
         return aligned_maps(score_offset - normality(log_likelihoods(samples)), edge)
 
     params = sum(parameter.numel() for parameter in decoders.parameters() if parameter.requires_grad)
-    run.save_result(predict(fold.test_samples), predict(split.calib), params)
+    run.save_result(predict(fold.test_samples), predict(split.calib), params, score_formula=BGAD_SCORE_FORMULA)
 
 
 if __name__ == "__main__":

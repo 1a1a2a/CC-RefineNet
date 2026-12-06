@@ -238,7 +238,14 @@ class BaselineRun:
 
         atomic_torch_save(self.weights / "last.pt", model.state_dict())
 
-    def save_result(self, test_maps: np.ndarray, calib_maps: np.ndarray, trainable_params: int) -> None:
+    def save_result(
+        self,
+        test_maps: np.ndarray,
+        calib_maps: np.ndarray,
+        trainable_params: int,
+        *,
+        score_formula: str | None = None,
+    ) -> None:
         size = self.cfg["data"]["image_size"]
         for maps, expected in ((test_maps, len(self.fold.test_samples)), (calib_maps, len(self.split.calib))):
             if maps.shape != (expected, size, size) or maps.dtype != np.float32:
@@ -267,6 +274,7 @@ class BaselineRun:
             "trainable_params": trainable_params,
             "backbone": self.settings["backbone"],
             "input_size": self.settings["input_size"],
+            **({"score_formula": score_formula} if score_formula else {}),
             "metrics": metrics,
         })
         self.log(

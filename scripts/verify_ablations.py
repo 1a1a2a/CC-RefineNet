@@ -35,9 +35,11 @@ SUPERVISED_BASELINES = {
     "baseline_segdecnet": "SegDecNet",
 }
 
+BGAD_SCORE_FORMULA = "log_likelihood_per_feature_dimension_bank_fit"
+
 BASELINE_PROTOCOL_NOTES = {
     "baseline_supersimplenet": "SuperSimpleNet 使用 JIMS 分支的 Sensum 有监督超参，输入为 256×256，训练 300 轮。",
-    "baseline_bgad": "BGAD 按作者的监督训练配置执行 25 个阶段，每阶段 8 个子轮次。分数归一化常数从 `bank_fit` 拟合。",
+    "baseline_bgad": "BGAD 按作者的监督训练配置执行 25 个阶段，每阶段 8 个子轮次。按作者公式在每一层以特征维数归一化对数似然，分数基准从 `bank_fit` 拟合。",
     "baseline_prnet": "PRNet 使用 `xcyao00/PRNet` 社区复现，训练 700 轮。训练数据限于协议指定的 MVTec AD 样本，关闭依赖 DTD 的合成分支。",
     "baseline_segdecnet": "SegDecNet 使用作者的 KSDD2 全监督配置，输入为 640×232，训练 50 轮。",
 }
@@ -157,6 +159,8 @@ def main() -> None:
                 category_result = output_dir / name / category / "fold0_seed42" / "result.json"
                 if json.loads(category_result.read_text()) != row:
                     raise ValueError(f"Baseline summary differs from the recorded result for {name}/{category}")
+                if name == "baseline_bgad" and row.get("score_formula") != BGAD_SCORE_FORMULA:
+                    raise ValueError(f"BGAD scoring formula not verified for {category}")
                 if any(not math.isfinite(row["metrics"][metric]) for metric in METRICS.values()):
                     raise ValueError(f"Non-finite metric for {name}/{category}")
             size = "×".join(str(dimension) for dimension in summary["input_size"])
