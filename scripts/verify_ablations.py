@@ -123,19 +123,15 @@ def main() -> None:
         columns = [name, "15", backbone, f"{size}×{size}", f"{params:,}", *(f"{mean:.6f}" for mean in means)]
         rows.append("| " + " | ".join(columns) + " |")
 
-    report = [
-        "# CC-RefineNet 消融结果",
-        "",
+    protocol_notes = [
         "MVTec AD 15 类宏平均。`fold=0`，`seed=42`。逐类指标见各实验的 `summary_15class.json`。",
         "各实验的训练掩码 SHA-256 已与从原始数据重新生成的折内掩码逐类核对。",
-        "",
-        *rows,
-        "",
     ]
-    filename = "ablation_verified.md"
+    ablation_path = output_dir / "ablation_verified.md"
+    atomic_write_text(ablation_path, "\n".join(["# CC-RefineNet 消融结果", "", *protocol_notes, "", *rows, ""]))
     if args.with_baselines:
-        report[0] = "# CC-RefineNet 实验结果"
-        report.extend(["## 有监督对照", "", *rows[:2]])
+        # The full proposed model is the common comparison reference.
+        comparison_rows = [*rows[:3]]
         for name in SUPERVISED_BASELINES:
             summary = json.loads((output_dir / name / "summary_15class.json").read_text())
             categories = summary["per_category"]
@@ -143,12 +139,23 @@ def main() -> None:
                 raise ValueError(f"Incomplete baseline summary for {name}")
             if any(categories[category]["noisy_mask_sha256"] != digest for category, digest in expected_hashes.items()):
                 raise ValueError(f"Baseline mask hash mismatch for {name}")
+            for category, row in categories.items():
+                category_result = output_dir / name / category / "fold0_seed42" / "result.json"
+                if json.loads(category_result.read_text()) != row:
+                    raise ValueError(f"Baseline summary differs from the recorded result for {name}/{category}")
+                if any(not math.isfinite(row["metrics"][metric]) for metric in METRICS.values()):
+                    raise ValueError(f"Non-finite metric for {name}/{category}")
             size = "×".join(str(dimension) for dimension in summary["input_size"])
             means = [statistics.fmean(row["metrics"][metric] for row in categories.values()) for metric in METRICS.values()]
             columns = [name, "15", summary["backbone"], size, f"{summary['trainable_params']:,}",
                        *(f"{mean:.6f}" for mean in means)]
-            report.append("| " + " | ".join(columns) + " |")
-        report.extend([
+            comparison_rows.append("| " + " | ".join(columns) + " |")
+        report = [
+            "# CC-RefineNet 对照实验结果",
+            "",
+            *protocol_notes,
+            "",
+            *comparison_rows,
             "",
             "监督对照的训练配置与数据适配如下。",
             "",
@@ -157,12 +164,12 @@ def main() -> None:
             "- PRNet 使用 `xcyao00/PRNet` 社区复现，训练 700 轮。训练数据限于协议指定的 MVTec AD 样本，关闭依赖 DTD 的合成分支。",
             "- SegDecNet 使用作者的 KSDD2 全监督配置，输入为 640×232，训练 50 轮。",
             "",
-        ])
-        filename = "experiment_verified.md"
-    destination = output_dir / filename
-    atomic_write_text(destination, "\n".join(report))
-    methods = 12 if args.with_baselines else 8
-    print(f"Verified {methods} methods × 15 categories. Report saved to {destination}")
+        ]
+        comparison_path = output_dir / "comparison_verified.md"
+        atomic_write_text(comparison_path, "\n".join(report))
+        print(f"Verified 12 methods × 15 categories. Tables saved to {ablation_path} and {comparison_path}")
+    else:
+        print(f"Verified 8 methods × 15 categories. Report saved to {ablation_path}")
 
 
 if __name__ == "__main__":

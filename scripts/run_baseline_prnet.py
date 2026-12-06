@@ -26,6 +26,18 @@ from baseline_protocol import (
 from cc_refinenet.utils import atomic_torch_save
 
 
+def pack_prnet_activation(tensor: torch.Tensor) -> tuple[torch.device | None, torch.Tensor]:
+    detached = tensor.detach()
+    if tensor.is_cuda and tensor.numel() * tensor.element_size() >= 512 * 1024**2:
+        return tensor.device, detached.cpu()
+    return None, detached
+
+
+def unpack_prnet_activation(saved: tuple[torch.device | None, torch.Tensor]) -> torch.Tensor:
+    device, tensor = saved
+    return tensor if device is None else tensor.to(device)
+
+
 def main() -> None:
     parser = baseline_parser(__doc__)
     parser.add_argument("--augmentation", required=True, choices=["dtd", "mvtec-only"])
@@ -118,17 +130,19 @@ def main() -> None:
     optimizer = torch.optim.Adam(model.parameters(), lr=settings["learning_rate"], weight_decay=settings["weight_decay"])
     smooth_l1 = SmoothL1Loss()
     focal = FocalLoss(alpha=settings["focal_alpha"], gamma=settings["focal_gamma"])
+    run.log("RUNTIME CUDA autograd activations of at least 512 MiB are saved in host memory during training")
 
     def train_epoch(epoch: int) -> float:
         model.train()
         loss_sum = 0.0
         for images, _, masks in loader:
             images, masks = images.to(device), masks.to(device)
-            probabilities = model(images, prototypes).sigmoid()
-            segmentation = smooth_l1(probabilities, masks)
-            classified = focal(torch.cat([1 - probabilities, probabilities], dim=1), masks)
-            loss = segmentation + settings["weight_lambda"] * classified
             optimizer.zero_grad()
+            with torch.autograd.graph.saved_tensors_hooks(pack_prnet_activation, unpack_prnet_activation):
+                probabilities = model(images, prototypes).sigmoid()
+                segmentation = smooth_l1(probabilities, masks)
+                classified = focal(torch.cat([1 - probabilities, probabilities], dim=1), masks)
+                loss = segmentation + settings["weight_lambda"] * classified
             loss.backward()
             optimizer.step()
             loss_sum += float(loss.detach())
