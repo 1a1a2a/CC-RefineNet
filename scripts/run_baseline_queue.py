@@ -110,7 +110,7 @@ def main() -> None:
     children = {}
     retries = Counter()
     failed = set()
-    idle_since = {}
+    available_since = {}
     last_status = None
 
     while True:
@@ -155,16 +155,20 @@ def main() -> None:
                 continue
             on_gpu = [job for device, job in active if device == gpu]
             options = [job for job in pending if job not in claimed]
-            if not on_gpu and memory[gpu] < 128:
-                if now - idle_since.setdefault(gpu, now) < 40:
-                    continue
-            else:
-                idle_since.pop(gpu, None)
-                if not (gpu == args.bgad_pair_gpu and len(on_gpu) == 1 and on_gpu[0][0] == "bgad"
-                        and memory[gpu] < 6000 and free_host_memory() >= 5000):
-                    continue
+            exclusive = not on_gpu and memory[gpu] < 128
+            bgad_pair = (gpu == args.bgad_pair_gpu and len(on_gpu) == 1 and on_gpu[0][0] == "bgad"
+                         and memory[gpu] < 6000 and free_host_memory() >= 5000)
+            if not exclusive and not bgad_pair:
+                available_since.pop(gpu, None)
+                continue
+            if bgad_pair:
                 options = [job for job in options if job[0] == "bgad"]
-            if not options:
+            current_jobs = tuple(on_gpu)
+            previous_jobs, since = available_since.setdefault(gpu, (current_jobs, now))
+            if previous_jobs != current_jobs:
+                available_since[gpu] = (current_jobs, now)
+                continue
+            if not options or now - since < 40:
                 continue
             backlog = Counter(method for method, _ in pending)
             workers = Counter(method for _, (method, _) in active)
@@ -175,7 +179,7 @@ def main() -> None:
             children[job] = launch(job, gpu, output, args.config.resolve())
             active.add((gpu, job))
             claimed.add(job)
-            idle_since.pop(gpu, None)
+            available_since.pop(gpu, None)
 
         if pending and not active and all(job in failed for job in pending):
             raise RuntimeError(f"Check launcher logs for {', '.join('/'.join(job) for job in pending)}")
