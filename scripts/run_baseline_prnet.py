@@ -26,16 +26,29 @@ from baseline_protocol import (
 from cc_refinenet.utils import atomic_torch_save
 
 
-def pack_prnet_activation(tensor: torch.Tensor) -> tuple[torch.device | None, torch.Tensor]:
-    detached = tensor.detach()
-    if tensor.is_cuda and tensor.numel() * tensor.element_size() >= 512 * 1024**2:
-        return tensor.device, detached.cpu()
-    return None, detached
+class PRNetActivationStorage:
+    """Keep large saved activations on the host with a bounded pinned-memory allocation."""
+
+    def __init__(self) -> None:
+        self.remaining_pinned_bytes = 1536 * 1024**2
+
+    def pack(self, tensor: torch.Tensor) -> tuple[torch.device | None, torch.Tensor]:
+        detached = tensor.detach()
+        nbytes = tensor.numel() * tensor.element_size()
+        if not tensor.is_cuda or nbytes < 512 * 1024**2:
+            return None, detached
+        if nbytes > self.remaining_pinned_bytes:
+            return tensor.device, detached.cpu()
+        packed = torch.empty_like(detached, device="cpu", pin_memory=True)
+        packed.copy_(detached)
+        self.remaining_pinned_bytes -= nbytes
+        return tensor.device, packed
 
 
-def unpack_prnet_activation(saved: tuple[torch.device | None, torch.Tensor]) -> torch.Tensor:
-    device, tensor = saved
-    return tensor if device is None else tensor.to(device)
+    @staticmethod
+    def unpack(saved: tuple[torch.device | None, torch.Tensor]) -> torch.Tensor:
+        device, tensor = saved
+        return tensor if device is None else tensor.to(device, non_blocking=tensor.is_pinned())
 
 
 def main() -> None:
@@ -130,7 +143,7 @@ def main() -> None:
     optimizer = torch.optim.Adam(model.parameters(), lr=settings["learning_rate"], weight_decay=settings["weight_decay"])
     smooth_l1 = SmoothL1Loss()
     focal = FocalLoss(alpha=settings["focal_alpha"], gamma=settings["focal_gamma"])
-    run.log("RUNTIME CUDA autograd activations of at least 512 MiB are saved in host memory during training")
+    run.log("RUNTIME CUDA activations of at least 512 MiB are saved on the host with a 1536 MiB pinned budget per batch")
 
     def train_epoch(epoch: int) -> float:
         model.train()
@@ -138,7 +151,8 @@ def main() -> None:
         for images, _, masks in loader:
             images, masks = images.to(device), masks.to(device)
             optimizer.zero_grad()
-            with torch.autograd.graph.saved_tensors_hooks(pack_prnet_activation, unpack_prnet_activation):
+            activation_storage = PRNetActivationStorage()
+            with torch.autograd.graph.saved_tensors_hooks(activation_storage.pack, activation_storage.unpack):
                 probabilities = model(images, prototypes).sigmoid()
                 segmentation = smooth_l1(probabilities, masks)
                 classified = focal(torch.cat([1 - probabilities, probabilities], dim=1), masks)
