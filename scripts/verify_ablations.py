@@ -28,12 +28,12 @@ ABLATIONS = {
     "ablation_no_max_pool": "configs/ablations/no_max_pool.yaml",
 }
 
-SUPERVISED_BASELINES = (
-    "baseline_supersimplenet",
-    "baseline_bgad",
-    "baseline_prnet",
-    "baseline_segdecnet",
-)
+SUPERVISED_BASELINES = {
+    "baseline_supersimplenet": "SuperSimpleNet",
+    "baseline_bgad": "BGAD",
+    "baseline_prnet": "PRNet（社区复现）",
+    "baseline_segdecnet": "SegDecNet",
+}
 
 METRICS = {
     "Rec@1%FPR": "recall_at_1pct_fpr",
@@ -131,8 +131,9 @@ def main() -> None:
     atomic_write_text(ablation_path, "\n".join(["# CC-RefineNet 消融结果", "", *protocol_notes, "", *rows, ""]))
     if args.with_baselines:
         # The full proposed model is the common comparison reference.
-        comparison_rows = [*rows[:3]]
-        for name in SUPERVISED_BASELINES:
+        comparison_rows = [rows[0].replace("实验", "方法", 1), rows[1],
+                           rows[2].replace("ablation_full_final", "CC-RefineNet（完整模型）", 1)]
+        for name, display_name in SUPERVISED_BASELINES.items():
             summary = json.loads((output_dir / name / "summary_15class.json").read_text())
             categories = summary["per_category"]
             if summary["completed_categories"] != 15 or set(categories) != set(expected_hashes):
@@ -147,7 +148,7 @@ def main() -> None:
                     raise ValueError(f"Non-finite metric for {name}/{category}")
             size = "×".join(str(dimension) for dimension in summary["input_size"])
             means = [statistics.fmean(row["metrics"][metric] for row in categories.values()) for metric in METRICS.values()]
-            columns = [name, "15", summary["backbone"], size, f"{summary['trainable_params']:,}",
+            columns = [display_name, "15", summary["backbone"], size, f"{summary['trainable_params']:,}",
                        *(f"{mean:.6f}" for mean in means)]
             comparison_rows.append("| " + " | ".join(columns) + " |")
         report = [
