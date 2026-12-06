@@ -47,15 +47,19 @@ def main() -> None:
     parser.add_argument("method", choices=["supersimplenet", "bgad", "prnet", "segdecnet"])
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--gpus", type=int, nargs="+", default=[1, 3, 4])
+    parser.add_argument("--verify-only", action="store_true", help="Verify and summarize results already saved to disk")
     command = sys.argv[1:]
     if "--" not in command:
-        parser.parse_args(command)
+        args = parser.parse_args(command)
+        entry_options = []
+    else:
+        separator = command.index("--")
+        args = parser.parse_args(command[:separator])
+        entry_options = command[separator + 1:]
+    if not entry_options and not args.verify_only:
         parser.error("Specify the baseline protocol options after --")
-    separator = command.index("--")
-    args = parser.parse_args(command[:separator])
-    entry_options = command[separator + 1:]
-    if not entry_options:
-        parser.error("Specify the baseline protocol options after --")
+    if args.verify_only and "--no-resume" in entry_options:
+        parser.error("--verify-only cannot rerun categories")
 
     cfg = load_config(args.config)
     experiment_name = f"baseline_{args.method}"
@@ -63,6 +67,46 @@ def main() -> None:
     launcher_logs = directory / "_launcher_logs"
     launcher_logs.mkdir(parents=True, exist_ok=True)
     masks = mask_hashes(cfg)
+    pending = pending_categories(cfg, directory, experiment_name, masks, entry_options)
+    if args.verify_only:
+        if pending:
+            raise ValueError(f"Missing category results for {experiment_name}: {', '.join(pending)}")
+        summarize(directory, experiment_name, masks)
+        return
+    categories = _assign_buckets(pending, len(args.gpus))
+    entry = PROJECT_ROOT / "scripts" / f"run_baseline_{args.method}.py"
+
+    def run_gpu(gpu: int, bucket: list[str]) -> None:
+        environment = {
+            **os.environ,
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": str(gpu),
+            "PYTHONUNBUFFERED": "1",
+        }
+        path = launcher_logs / f"gpu{gpu}.log"
+        with path.open("a", encoding="utf-8") as handle:
+            for category in bucket:
+                print(f"{experiment_name} GPU {gpu} {category} {path}", flush=True)
+                subprocess.run(
+                    [sys.executable, str(entry), "--config", str(args.config.resolve()),
+                     "--category", category, "--device", "cuda:0", *entry_options],
+                    cwd=PROJECT_ROOT,
+                    env=environment,
+                    stdout=handle,
+                    stderr=subprocess.STDOUT,
+                    check=True,
+                )
+
+    if pending:
+        with ThreadPoolExecutor(max_workers=len(args.gpus)) as executor:
+            running = [executor.submit(run_gpu, gpu, bucket) for gpu, bucket in zip(args.gpus, categories, strict=True)]
+            for job in running:
+                job.result()
+
+    summarize(directory, experiment_name, masks)
+
+
+def pending_categories(cfg: dict, directory: Path, experiment_name: str, masks: dict, entry_options: list[str]) -> list[str]:
     pending = list(ALL_15_CATEGORIES)
     if "--no-resume" not in entry_options:
         protocol = argparse.ArgumentParser(add_help=False)
@@ -90,35 +134,10 @@ def main() -> None:
                 raise ValueError(f"Completed run for {category} uses a different configuration")
             print(f"{experiment_name} {category} already complete and verified", flush=True)
         pending.sort(key=lambda category: not (directory / category / "fold0_seed42" / "weights" / "checkpoint.pt").is_file())
-    categories = _assign_buckets(pending, len(args.gpus))
-    entry = PROJECT_ROOT / "scripts" / f"run_baseline_{args.method}.py"
+    return pending
 
-    def run_gpu(gpu: int, bucket: list[str]) -> None:
-        environment = {
-            **os.environ,
-            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
-            "CUDA_VISIBLE_DEVICES": str(gpu),
-            "PYTHONUNBUFFERED": "1",
-        }
-        path = launcher_logs / f"gpu{gpu}.log"
-        with path.open("a", encoding="utf-8") as handle:
-            for category in bucket:
-                print(f"{experiment_name} GPU {gpu} {category} {path}", flush=True)
-                subprocess.run(
-                    [sys.executable, str(entry), "--config", str(args.config.resolve()),
-                     "--category", category, "--device", "cuda:0", *entry_options],
-                    cwd=PROJECT_ROOT,
-                    env=environment,
-                    stdout=handle,
-                    stderr=subprocess.STDOUT,
-                    check=True,
-                )
 
-    with ThreadPoolExecutor(max_workers=len(args.gpus)) as executor:
-        running = [executor.submit(run_gpu, gpu, bucket) for gpu, bucket in zip(args.gpus, categories, strict=True)]
-        for job in running:
-            job.result()
-
+def summarize(directory: Path, experiment_name: str, masks: dict) -> None:
     results = {}
     for category in ALL_15_CATEGORIES:
         output = directory / category / "fold0_seed42"

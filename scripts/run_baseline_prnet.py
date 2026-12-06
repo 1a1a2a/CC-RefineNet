@@ -95,6 +95,8 @@ def main() -> None:
         "cudnn_benchmark": torch.backends.cudnn.benchmark,
     }
     run = BaselineRun("baseline_prnet", protocol, split, fold, settings)
+    if run.completed(not args.no_resume):
+        return
     staging, bank_fit_rows, defect_rows = stage_copy_paste_inputs(run, upstream / "fg_mask.zip")
     if not hasattr(Image, "ANTIALIAS"):
         Image.ANTIALIAS = Image.Resampling.LANCZOS
